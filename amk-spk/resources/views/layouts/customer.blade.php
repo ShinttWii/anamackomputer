@@ -133,7 +133,7 @@
 </footer>
 
 {{-- WHATSAPP FLOATING BUTTON --}}
-<a id="wa-float" href="https://wa.me/6285863437122" target="_blank" rel="noopener noreferrer"
+<a id="wa-float" href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer"
    aria-label="Chat WhatsApp anaMac Komputer"
    title="Chat via WhatsApp">
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

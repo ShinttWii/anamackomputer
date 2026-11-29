@@ -21,19 +21,21 @@ class KontenController extends Controller
             'hero_judul'       => 'nullable|string|max:200',
             'hero_deskripsi'   => 'nullable|string|max:500',
             'tentang_deskripsi'=> 'nullable|string|max:600',
+            'whatsapp_number'  => 'nullable|string|max:15|regex:/^[0-9]+$/',
             'logo'             => 'nullable|image|mimes:png,jpg,jpeg,svg,webp|max:2048',
             'banner_hero'      => 'nullable|image|mimes:png,jpg,jpeg,webp|max:4096',
         ], [
-            'logo.image'       => 'File harus berupa gambar.',
-            'logo.mimes'       => 'Format logo: PNG, JPG, SVG, atau WEBP.',
-            'logo.max'         => 'Ukuran logo maksimal 2MB.',
-            'banner_hero.image'=> 'File harus berupa gambar.',
-            'banner_hero.mimes'=> 'Format banner: PNG, JPG, atau WEBP.',
-            'banner_hero.max'  => 'Ukuran banner maksimal 4MB.',
+            'logo.image'           => 'File harus berupa gambar.',
+            'logo.mimes'           => 'Format logo: PNG, JPG, SVG, atau WEBP.',
+            'logo.max'             => 'Ukuran logo maksimal 2MB.',
+            'banner_hero.image'    => 'File harus berupa gambar.',
+            'banner_hero.mimes'    => 'Format banner: PNG, JPG, atau WEBP.',
+            'banner_hero.max'      => 'Ukuran banner maksimal 4MB.',
+            'whatsapp_number.regex'=> 'Nomor WhatsApp hanya boleh berisi angka.',
         ]);
 
         // Simpan teks
-        foreach (['hero_judul', 'hero_deskripsi', 'tentang_deskripsi'] as $key) {
+        foreach (['hero_judul', 'hero_deskripsi', 'tentang_deskripsi', 'whatsapp_number'] as $key) {
             if ($request->filled($key)) {
                 SiteSetting::set($key, $request->input($key));
             }

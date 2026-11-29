@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\View;
 use Illuminate\Pagination\Paginator;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
@@ -18,6 +19,14 @@ class AppServiceProvider extends ServiceProvider
     {
         // Gunakan Bootstrap 5 pagination
         Paginator::useBootstrapFive();
+
+        // Share nomor WhatsApp ke semua view layouts/customer
+        \Illuminate\Support\Facades\View::composer('layouts.customer', function ($view) {
+            $waNumber = \App\Models\SiteSetting::get('whatsapp_number', '085863437122');
+            // Normalkan ke format internasional (62xxx)
+            $waNumber = preg_replace('/^0/', '62', $waNumber);
+            $view->with('waNumber', $waNumber);
+        });
 
         // Force APP_URL via resolving callback — aman dipanggil kapanpun URL service siap
         $this->app->resolving('url', function ($url, $app) {

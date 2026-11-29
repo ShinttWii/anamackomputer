@@ -168,7 +168,26 @@
 
       <div class="admin-card mb-4">
         <div class="admin-card-header">
-          <h6><i class="bi bi-eye text-orange me-2"></i>Pratinjau</h6>
+          <h6><i class="bi bi-whatsapp text-orange me-2"></i>Nomor WhatsApp</h6>
+        </div>
+        <div class="admin-card-body">
+          <div class="mb-0">
+            <label class="form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">+62</span>
+              <input type="text" name="whatsapp_number"
+                     value="{{ old('whatsapp_number', $settings->get('whatsapp_number')?->nilai) }}"
+                     class="form-control @error('whatsapp_number') is-invalid @enderror"
+                     placeholder="85863437122"
+                     maxlength="15">
+              @error('whatsapp_number')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-text">Nomor tanpa awalan 0 atau +62. Contoh: 85863437122. Tampil sebagai tombol WhatsApp di semua halaman.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card mb-4">
         </div>
         <div class="admin-card-body">
           <p class="text-muted mb-2" style="font-size:.83rem;">Lihat tampilan halaman Customer setelah perubahan disimpan.</p>

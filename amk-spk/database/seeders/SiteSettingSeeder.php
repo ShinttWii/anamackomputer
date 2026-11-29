@@ -11,6 +11,12 @@ class SiteSettingSeeder extends Seeder
     {
         $settings = [
             [
+                'kunci'  => 'whatsapp_number',
+                'nilai'  => '085863437122',
+                'tipe'   => 'text',
+                'label'  => 'Nomor WhatsApp',
+            ],
+            [
                 'kunci'  => 'hero_judul',
                 'nilai'  => 'Diagnosis Kerusakan MacBook Dengan Cepat',
                 'tipe'   => 'text',
