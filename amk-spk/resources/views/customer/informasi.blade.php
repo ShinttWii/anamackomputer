@@ -1,6 +1,30 @@
 @extends('layouts.customer')
 @section('title', 'Informasi Kerusakan MacBook')
 
+@php
+function parsePoinInfo(string $teks): array {
+    $teks = trim($teks);
+    if (str_contains($teks, "\n")) {
+        $lines = array_values(array_filter(array_map('trim', explode("\n", $teks)), fn($l) => $l !== ''));
+        if (count($lines) > 1) return $lines;
+    }
+    if (preg_match('/\d+\.\s/', $teks)) {
+        $parts = preg_split('/(?=\d+\.\s)/', $teks, -1, PREG_SPLIT_NO_EMPTY);
+        $result = [];
+        foreach ($parts as $p) {
+            $p = trim(preg_replace('/^\d+\.\s*/', '', $p));
+            if ($p !== '') $result[] = $p;
+        }
+        if (count($result) > 1) return $result;
+    }
+    if (str_contains($teks, ' - ') || str_starts_with($teks, '- ')) {
+        $parts = preg_split('/\s+-\s+/', ltrim($teks, '- '), -1, PREG_SPLIT_NO_EMPTY);
+        if (count($parts) > 1) return array_map('trim', $parts);
+    }
+    return [$teks];
+}
+@endphp
+
 @section('content')
 <div class="py-5">
   <div class="container">
@@ -50,13 +74,15 @@
                 </div>
                 <ul class="list-unstyled mb-0">
                   @foreach($k->penyebabs->take(3) as $p)
-                  <li class="d-flex align-items-start gap-1 mb-1">
-                    <i class="bi bi-dot text-orange flex-shrink-0 mt-1"></i>
-                    <span class="text-muted" style="font-size:.78rem;">{{ $p->deskripsi }}</span>
-                  </li>
+                    @php $poinP = parsePoinInfo($p->deskripsi); @endphp
+                    @foreach($poinP as $baris)
+                    <li class="d-flex align-items-start gap-1 mb-1">
+                      <span class="text-muted" style="font-size:.78rem;line-height:1.6;">{{ $baris }}</span>
+                    </li>
+                    @endforeach
                   @endforeach
                   @if($k->penyebabs->count() > 3)
-                    <li class="text-muted ps-3" style="font-size:.75rem;">+{{ $k->penyebabs->count() - 3 }} lainnya</li>
+                    <li class="text-muted ps-1" style="font-size:.75rem;">+{{ $k->penyebabs->count() - 3 }} lainnya</li>
                   @endif
                 </ul>
               </div>
@@ -70,13 +96,15 @@
                 </div>
                 <ul class="list-unstyled mb-0">
                   @foreach($k->solusIs->take(2) as $s)
-                  <li class="d-flex align-items-start gap-1 mb-1">
-                    <i class="bi bi-check2 text-success flex-shrink-0 mt-1"></i>
-                    <span class="text-muted" style="font-size:.78rem;">{{ $s->deskripsi }}</span>
-                  </li>
+                    @php $poinS = parsePoinInfo($s->deskripsi); @endphp
+                    @foreach($poinS as $baris)
+                    <li class="d-flex align-items-start gap-1 mb-1">
+                      <span class="text-muted" style="font-size:.78rem;line-height:1.6;">{{ $baris }}</span>
+                    </li>
+                    @endforeach
                   @endforeach
                   @if($k->solusIs->count() > 2)
-                    <li class="text-muted ps-3" style="font-size:.75rem;">+{{ $k->solusIs->count() - 2 }} solusi lainnya</li>
+                    <li class="text-muted ps-1" style="font-size:.75rem;">+{{ $k->solusIs->count() - 2 }} solusi lainnya</li>
                   @endif
                 </ul>
               </div>
