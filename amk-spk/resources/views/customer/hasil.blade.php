@@ -10,8 +10,55 @@
   .amk-card { box-shadow: none !important; border: 1px solid #ddd !important; }
 }
 .print-header { display: none; }
+
+/* List hasil parsing poin */
+.poin-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.poin-list li {
+  font-size: .85rem;
+  line-height: 1.65;
+  color: var(--text-mid);
+}
 </style>
 @endpush
+
+@php
+/**
+ * Parse teks berformat poin menjadi array baris.
+ * Mendukung format:
+ *   "1. teks 2. teks 3. teks"
+ *   "- teks - teks"
+ *   "teks biasa"
+ */
+function parsePoin(string $teks): array {
+    $teks = trim($teks);
+
+    // Format: "1. ... 2. ... 3. ..."
+    if (preg_match('/\d+\.\s/', $teks)) {
+        $parts = preg_split('/(?=\d+\.\s)/', $teks, -1, PREG_SPLIT_NO_EMPTY);
+        $result = [];
+        foreach ($parts as $p) {
+            $p = trim(preg_replace('/^\d+\.\s*/', '', $p));
+            if ($p !== '') $result[] = $p;
+        }
+        if (count($result) > 1) return $result;
+    }
+
+    // Format: "- teks - teks"
+    if (str_contains($teks, ' - ') || str_starts_with($teks, '- ')) {
+        $parts = preg_split('/\s+-\s+/', ltrim($teks, '- '), -1, PREG_SPLIT_NO_EMPTY);
+        if (count($parts) > 1) return array_map('trim', $parts);
+    }
+
+    // Teks biasa — kembalikan sebagai satu elemen
+    return [$teks];
+}
+@endphp
 
 @section('content')
 <div class="py-5">
@@ -99,9 +146,16 @@
                 </h6>
                 <div class="d-flex flex-column gap-2">
                   @foreach($k->penyebabs as $p)
+                  @php $poinP = parsePoin($p->deskripsi); @endphp
                   <div class="d-flex align-items-start gap-2 p-2 rounded" style="background:var(--page-bg);border:1px solid var(--border-light);">
                     <span class="kode-badge flex-shrink-0" style="font-size:.68rem;margin-top:1px;">{{ $p->kode }}</span>
-                    <span style="font-size:.85rem;line-height:1.6;">{{ $p->deskripsi }}</span>
+                    @if(count($poinP) > 1)
+                      <ul class="poin-list">
+                        @foreach($poinP as $baris)<li>{{ $baris }}</li>@endforeach
+                      </ul>
+                    @else
+                      <span style="font-size:.85rem;line-height:1.6;">{{ $poinP[0] }}</span>
+                    @endif
                   </div>
                   @endforeach
                 </div>
@@ -115,9 +169,16 @@
                 </h6>
                 <div class="d-flex flex-column gap-2">
                   @foreach($k->solusIs as $i => $s)
+                  @php $poinS = parsePoin($s->deskripsi); @endphp
                   <div class="d-flex align-items-start gap-2 p-2 rounded" style="background:var(--lblue-bg);border:1px solid var(--lblue-light);">
                     <span style="width:22px;height:22px;border-radius:50%;background:var(--lblue-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;margin-top:1px;">{{ $i+1 }}</span>
-                    <span style="font-size:.85rem;line-height:1.6;">{{ $s->deskripsi }}</span>
+                    @if(count($poinS) > 1)
+                      <ul class="poin-list">
+                        @foreach($poinS as $baris)<li>{{ $baris }}</li>@endforeach
+                      </ul>
+                    @else
+                      <span style="font-size:.85rem;line-height:1.6;">{{ $poinS[0] }}</span>
+                    @endif
                   </div>
                   @endforeach
                 </div>
