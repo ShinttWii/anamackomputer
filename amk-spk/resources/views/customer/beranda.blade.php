@@ -389,7 +389,7 @@
     <div class="row g-4">
       @foreach([
         ['uc'=>'uc-1','ic'=>'#F28C28','icon'=>'bi-lightning-charge-fill','title'=>'Hasil Instan',          'desc'=>'Diagnosis selesai dalam hitungan detik, tanpa perlu menunggu antrian.'],
-        ['uc'=>'uc-2','ic'=>'#0284c7','icon'=>'bi-shield-check-fill',    'title'=>'Basis Pengetahuan Valid','desc'=>'Data kerusakan dikurasi dari pengalaman nyata teknisi MacBook berpengalaman.'],
+        ['uc'=>'uc-2','ic'=>'#0284c7','icon'=>'bi-shield-fill-check',   'title'=>'Basis Pengetahuan Valid','desc'=>'Data kerusakan dikurasi dari pengalaman nyata teknisi MacBook berpengalaman.'],
         ['uc'=>'uc-3','ic'=>'#172554','icon'=>'bi-printer-fill',         'title'=>'Cetak Hasil',            'desc'=>'Hasil diagnosis dapat dicetak sebagai referensi saat berkunjung ke teknisi.'],
         ['uc'=>'uc-4','ic'=>'#16a34a','icon'=>'bi-person-check-fill',    'title'=>'Tanpa Registrasi',       'desc'=>'Langsung gunakan sistem tanpa perlu mendaftar atau login terlebih dahulu.'],
       ] as $u)
@@ -427,7 +427,7 @@
         <div class="row g-3">
           @foreach([
             ['ic'=>'#F28C28','bg'=>'#fff8ee','icon'=>'bi-lightning-charge-fill','title'=>'Cepat & Akurat',   'desc'=>'Hasil diagnosis dalam hitungan detik.'],
-            ['ic'=>'#0284c7','bg'=>'#f0f9ff','icon'=>'bi-shield-check-fill',    'title'=>'Data Tervalidasi', 'desc'=>'Basis pengetahuan dari teknisi berpengalaman.'],
+            ['ic'=>'#0284c7','bg'=>'#f0f9ff','icon'=>'bi-shield-fill-check',   'title'=>'Data Tervalidasi', 'desc'=>'Basis pengetahuan dari teknisi berpengalaman.'],
             ['ic'=>'#172554','bg'=>'#eff6ff','icon'=>'bi-printer-fill',         'title'=>'Cetak Hasil',      'desc'=>'Bawa hasil cetak saat datang ke teknisi.'],
             ['ic'=>'#16a34a','bg'=>'#f0fdf4','icon'=>'bi-person-check-fill',    'title'=>'Tanpa Registrasi', 'desc'=>'Langsung gunakan tanpa mendaftar.'],
           ] as $t)
