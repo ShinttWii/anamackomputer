@@ -171,7 +171,7 @@
           <h6><i class="bi bi-whatsapp text-orange me-2"></i>Nomor WhatsApp</h6>
         </div>
         <div class="admin-card-body">
-          <div class="mb-0">
+          <div class="mb-3">
             <label class="form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
             <div class="input-group">
               <span class="input-group-text">+62</span>
@@ -184,27 +184,14 @@
             </div>
             <div class="form-text">Nomor tanpa awalan 0 atau +62. Contoh: 85863437122. Tampil sebagai tombol WhatsApp di semua halaman.</div>
           </div>
+          <div class="d-flex gap-2">
+            <button type="submit" form="formKonten" class="btn-amk">
+              <i class="bi bi-check-lg me-1"></i>Simpan Perubahan
+            </button>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary" style="border-radius:6px;">Batal</a>
+          </div>
         </div>
       </div>
-
-      <div class="admin-card mb-4">
-        </div>
-        <div class="admin-card-body">
-          <p class="text-muted mb-2" style="font-size:.83rem;">Lihat tampilan halaman Customer setelah perubahan disimpan.</p>
-          <a href="{{ route('beranda') }}" target="_blank"
-             class="btn btn-sm btn-outline-secondary" style="border-radius:6px;">
-            <i class="bi bi-box-arrow-up-right me-1"></i>Buka Halaman Beranda
-          </a>
-        </div>
-      </div>
-
-      <div class="d-flex gap-2">
-        <button type="submit" form="formKonten" class="btn-amk">
-          <i class="bi bi-check-lg me-1"></i>Simpan Perubahan
-        </button>
-        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary" style="border-radius:6px;">Batal</a>
-      </div>
-
     </div>
   </div>
 </form>
