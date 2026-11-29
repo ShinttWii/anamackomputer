@@ -132,6 +132,196 @@
   </div>
 </footer>
 
+{{-- WHATSAPP FLOATING BUTTON --}}
+<a id="wa-float" href="https://wa.me/6285863437122" target="_blank" rel="noopener noreferrer"
+   aria-label="Chat WhatsApp anaMac Komputer"
+   title="Chat via WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.5 31.5l7.94-2.06A15.44 15.44 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5z" fill="#25D366"/>
+    <path d="M23.5 20.1c-.3-.15-1.8-.9-2.08-.99-.28-.1-.49-.15-.7.15-.2.3-.8.99-.98 1.2-.18.2-.36.22-.66.07-.3-.14-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.14-.14.3-.36.44-.54.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.7-1.68-.95-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.14.2 2.1 3.2 5.08 4.5.71.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.34z" fill="#fff"/>
+  </svg>
+  <span class="wa-tooltip">Hubungi Kami</span>
+</a>
+
+<style>
+#wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 32px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 4px 16px rgba(37,211,102,.45), 0 2px 6px rgba(0,0,0,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: grab;
+  transition: box-shadow .2s, transform .2s;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#wa-float:active  { cursor: grabbing; }
+#wa-float:hover   { box-shadow: 0 6px 24px rgba(37,211,102,.6); transform: scale(1.07); }
+#wa-float.dragging { transition: none; cursor: grabbing; }
+#wa-float svg     { width: 34px; height: 34px; pointer-events: none; }
+
+/* Tooltip */
+.wa-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111827;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .35rem .75rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  font-family: 'Inter', sans-serif;
+}
+.wa-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: #111827;
+}
+#wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* Ping animation */
+#wa-float::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37,211,102,.5);
+  animation: wa-ping 2s ease-out infinite;
+}
+@keyframes wa-ping {
+  0%   { transform: scale(1);   opacity: .7; }
+  70%  { transform: scale(1.35);opacity: 0; }
+  100% { transform: scale(1.35);opacity: 0; }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('wa-float');
+  if (!btn) return;
+
+  var isDragging = false;
+  var hasMoved   = false;
+  var startX, startY, origRight, origBottom;
+
+  /* ── Restore posisi dari localStorage ── */
+  var saved = JSON.parse(localStorage.getItem('wa-pos') || 'null');
+  if (saved) {
+    btn.style.right  = saved.right;
+    btn.style.bottom = saved.bottom;
+    btn.style.left   = 'auto';
+    btn.style.top    = 'auto';
+  }
+
+  function getPos() {
+    var rect = btn.getBoundingClientRect();
+    return {
+      right:  (window.innerWidth  - rect.right)  + 'px',
+      bottom: (window.innerHeight - rect.bottom) + 'px',
+    };
+  }
+
+  /* ── Mouse ── */
+  btn.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    isDragging = true;
+    hasMoved   = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    var p = getPos();
+    origRight  = parseFloat(p.right);
+    origBottom = parseFloat(p.bottom);
+    btn.classList.add('dragging');
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    var dx = startX - e.clientX;
+    var dy = startY - e.clientY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) hasMoved = true;
+    var newRight  = Math.max(8, Math.min(origRight  + dx, window.innerWidth  - 70));
+    var newBottom = Math.max(8, Math.min(origBottom + dy, window.innerHeight - 70));
+    btn.style.right  = newRight  + 'px';
+    btn.style.bottom = newBottom + 'px';
+    btn.style.left   = 'auto';
+    btn.style.top    = 'auto';
+  });
+
+  document.addEventListener('mouseup', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    btn.classList.remove('dragging');
+    localStorage.setItem('wa-pos', JSON.stringify({
+      right:  btn.style.right,
+      bottom: btn.style.bottom,
+    }));
+  });
+
+  /* ── Touch ── */
+  btn.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    isDragging = true;
+    hasMoved   = false;
+    startX = t.clientX;
+    startY = t.clientY;
+    var p = getPos();
+    origRight  = parseFloat(p.right);
+    origBottom = parseFloat(p.bottom);
+    btn.classList.add('dragging');
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!isDragging) return;
+    var t = e.touches[0];
+    var dx = startX - t.clientX;
+    var dy = startY - t.clientY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) hasMoved = true;
+    var newRight  = Math.max(8, Math.min(origRight  + dx, window.innerWidth  - 70));
+    var newBottom = Math.max(8, Math.min(origBottom + dy, window.innerHeight - 70));
+    btn.style.right  = newRight  + 'px';
+    btn.style.bottom = newBottom + 'px';
+    btn.style.left   = 'auto';
+    btn.style.top    = 'auto';
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchend', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    btn.classList.remove('dragging');
+    localStorage.setItem('wa-pos', JSON.stringify({
+      right:  btn.style.right,
+      bottom: btn.style.bottom,
+    }));
+  });
+
+  /* ── Cegah buka link kalau sedang drag ── */
+  btn.addEventListener('click', function (e) {
+    if (hasMoved) e.preventDefault();
+  });
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/main.js') }}"></script>
 @stack('scripts')
