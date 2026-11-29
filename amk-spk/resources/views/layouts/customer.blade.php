@@ -228,7 +228,7 @@ html.dark #btn-dark-mode:hover { border-color: #fbbf24; background: var(--orange
           Hasil diagnosis bersifat perkiraan awal, bukan pengganti pemeriksaan teknisi.
         </p>
         <p style="color:rgba(255,255,255,.25);font-size:.75rem;margin:0;">
-          &copy; {{ date('Y') }} Sistem Pakar Diagnosis MacBook &mdash; Proyek Akhir
+          &copy; {{ date('Y') }} Sistem Pakar Diagnosis MacBook &mdash; anaMac Komputer
         </p>
       </div>
     </div>
