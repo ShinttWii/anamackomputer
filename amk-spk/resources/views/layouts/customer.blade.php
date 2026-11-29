@@ -10,6 +10,104 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+{{-- Dark mode: apply class sebelum render agar tidak flicker --}}
+<script>
+  (function(){
+    var mode = localStorage.getItem('amk-theme') || 'light';
+    if (mode === 'dark') document.documentElement.classList.add('dark');
+  })();
+</script>
+
+<style>
+/* ── DARK MODE VARIABLES ── */
+html.dark {
+  --white:        #1e2130;
+  --page-bg:      #161825;
+  --text-dark:    #f1f5f9;
+  --text-mid:     #cbd5e1;
+  --text-muted:   #94a3b8;
+  --text-light:   #64748b;
+  --border:       #2e3347;
+  --border-light: #252838;
+  --navy-bg:      #1a2744;
+  --navy-light:   #2a3f6e;
+  --orange-bg:    #2a1f0e;
+  --orange-light: #7c4a10;
+  --lblue-bg:     #0d2233;
+  --lblue-light:  #1a3d55;
+  --gray-50:      #1e2130;
+  --gray-100:     #252838;
+  --gray-200:     #2e3347;
+  --shadow-xs:    0 1px 2px rgba(0,0,0,.3);
+  --shadow-sm:    0 1px 4px rgba(0,0,0,.4), 0 2px 8px rgba(0,0,0,.3);
+  --shadow:       0 4px 12px rgba(0,0,0,.4), 0 1px 4px rgba(0,0,0,.3);
+}
+
+html.dark body              { background: var(--page-bg); color: var(--text-dark); }
+html.dark .navbar-amk       { background: #1e2130; border-bottom-color: var(--border); }
+html.dark .navbar-amk .nav-link { color: var(--text-mid); }
+html.dark .navbar-amk .nav-link:hover,
+html.dark .navbar-amk .nav-link.active { color: var(--orange); background: var(--orange-bg); }
+html.dark .navbar-toggler i { color: var(--text-mid) !important; }
+html.dark .brand-name       { color: var(--text-dark); }
+html.dark .btn-admin-login  { border-color: var(--border); color: var(--text-mid) !important; }
+html.dark .btn-admin-login:hover { background: var(--border); color: var(--text-dark) !important; }
+
+html.dark .amk-card         { background: #1e2130; border-color: var(--border); }
+html.dark .feature-card     { background: #1e2130; border-color: var(--border); }
+html.dark .stat-mini        { background: #1e2130; border-color: var(--border); }
+html.dark .k-card           { background: #1e2130; border-color: var(--border); }
+html.dark .k-card-head      { background: #252838; border-bottom-color: var(--border); }
+
+html.dark .form-control,
+html.dark .form-select      { background: #252838; border-color: var(--border); color: var(--text-dark); }
+html.dark .form-control:focus,
+html.dark .form-select:focus { background: #252838; border-color: var(--orange); }
+html.dark .form-control::placeholder { color: var(--text-light); }
+html.dark .form-label       { color: var(--text-mid); }
+
+html.dark .alert-success    { background: #0d2a1a; color: #4ade80; }
+html.dark .alert-danger     { background: #2a0d0d; color: #f87171; }
+html.dark .warning-note     { background: #2a1f0e; border-color: #7c4a10; color: #fbbf24; }
+html.dark .info-note        { background: var(--navy-bg); border-color: var(--navy-light); color: #93c5fd; }
+
+html.dark .gejala-item:hover    { background: var(--orange-bg); }
+html.dark .gejala-item.selected { background: var(--orange-bg); }
+html.dark .gejala-badge         { background: var(--lblue-bg); border-color: var(--lblue-light); }
+
+html.dark h1,html.dark h2,html.dark h3,
+html.dark h4,html.dark h5,html.dark h6 { color: var(--text-dark); }
+html.dark .text-muted           { color: var(--text-muted) !important; }
+html.dark .section-title        { color: var(--text-dark); }
+
+html.dark .footer-amk           { background: #111320; }
+html.dark #navCustomer          { background: #1e2130; border-bottom-color: var(--border); }
+
+html.dark .wa-tooltip           { background: #f1f5f9; color: #111827; }
+html.dark .wa-tooltip::after    { border-left-color: #f1f5f9; }
+
+/* Tombol dark mode */
+#btn-dark-mode {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-mid);
+  transition: all .2s;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+#btn-dark-mode:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-bg); }
+html.dark #btn-dark-mode { border-color: var(--border); color: #fbbf24; }
+html.dark #btn-dark-mode:hover { border-color: #fbbf24; background: var(--orange-bg); }
+</style>
+
 @stack('styles')
 </head>
 <body>
@@ -69,6 +167,11 @@
           <a class="btn-admin-login" href="{{ route('admin.login') }}">
             <i class="bi bi-person-lock me-1"></i>Admin
           </a>
+        </li>
+        <li class="nav-item ms-lg-1">
+          <button id="btn-dark-mode" title="Ganti mode tampilan" aria-label="Toggle dark mode">
+            <i class="bi bi-moon-stars-fill" id="icon-dark"></i>
+          </button>
         </li>
       </ul>
     </div>
@@ -328,6 +431,38 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/main.js') }}"></script>
+
+<script>
+/* ── DARK MODE TOGGLE ── */
+(function () {
+  var html = document.documentElement;
+  var btn  = document.getElementById('btn-dark-mode');
+  var icon = document.getElementById('icon-dark');
+
+  function applyTheme(mode) {
+    if (mode === 'dark') {
+      html.classList.add('dark');
+      icon.className = 'bi bi-sun-fill';
+    } else {
+      html.classList.remove('dark');
+      icon.className = 'bi bi-moon-stars-fill';
+    }
+  }
+
+  // Apply saved theme on load
+  applyTheme(localStorage.getItem('amk-theme') || 'light');
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var isDark = html.classList.contains('dark');
+      var next   = isDark ? 'light' : 'dark';
+      localStorage.setItem('amk-theme', next);
+      applyTheme(next);
+    });
+  }
+})();
+</script>
+
 @stack('scripts')
 </body>
 </html>
