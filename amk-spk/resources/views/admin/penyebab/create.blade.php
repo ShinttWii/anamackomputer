@@ -24,8 +24,9 @@
     </div>
     <div class="mb-4">
       <label class="form-label">Deskripsi Penyebab <span class="text-danger">*</span></label>
-      <textarea name="deskripsi" rows="3" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="Jelaskan penyebab kerusakan...">{{ old('deskripsi') }}</textarea>
+      <textarea name="deskripsi" rows="5" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="Tulis tiap penyebab di baris baru (Enter), contoh:&#10;Debu menumpuk pada kipas pendingin&#10;Bearing atau bantalan kipas mengalami keausan&#10;Kipas mengalami kerusakan fisik">{{ old('deskripsi') }}</textarea>
       @error('deskripsi')<div class="invalid-feedback">{{ $message }}</div>@enderror
+      <div class="form-text"><i class="bi bi-info-circle me-1"></i>Tekan <kbd>Enter</kbd> untuk memisahkan tiap poin — setiap baris akan tampil sebagai poin terpisah di hasil diagnosis.</div>
     </div>
     <div class="d-flex gap-2">
       <button type="submit" class="btn-amk"><i class="bi bi-check-lg"></i>Simpan</button>

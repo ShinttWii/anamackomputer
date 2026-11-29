@@ -26,8 +26,9 @@
     </div>
     <div class="mb-4">
       <label class="form-label">Deskripsi Solusi <span class="text-danger">*</span></label>
-      <textarea name="deskripsi" rows="3" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="Tuliskan langkah solusi penanganan awal...">{{ old('deskripsi') }}</textarea>
+      <textarea name="deskripsi" rows="5" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="Tulis tiap langkah di baris baru (Enter), contoh:&#10;Tutup aplikasi yang menggunakan banyak sumber daya CPU&#10;Matikan MacBook dan diamkan beberapa saat&#10;Pastikan ventilasi udara tidak tertutup">{{ old('deskripsi') }}</textarea>
       @error('deskripsi')<div class="invalid-feedback">{{ $message }}</div>@enderror
+      <div class="form-text"><i class="bi bi-info-circle me-1"></i>Tekan <kbd>Enter</kbd> untuk memisahkan tiap langkah — setiap baris akan tampil sebagai poin terpisah di hasil diagnosis.</div>
     </div>
     <div class="d-flex gap-2">
       <button type="submit" class="btn-amk"><i class="bi bi-check-lg"></i>Simpan</button>

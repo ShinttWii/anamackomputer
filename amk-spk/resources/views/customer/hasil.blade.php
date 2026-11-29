@@ -29,16 +29,22 @@
 
 @php
 /**
- * Parse teks berformat poin menjadi array baris.
- * Mendukung format:
- *   "1. teks 2. teks 3. teks"
- *   "- teks - teks"
- *   "teks biasa"
+ * Parse teks menjadi array baris berdasarkan newline.
+ * Fallback ke parsing pola angka/strip jika tidak ada newline.
  */
 function parsePoin(string $teks): array {
     $teks = trim($teks);
 
-    // Format: "1. ... 2. ... 3. ..."
+    // Prioritas 1: split berdasarkan newline (enter di admin)
+    if (str_contains($teks, "\n")) {
+        $lines = array_filter(
+            array_map('trim', explode("\n", $teks)),
+            fn($l) => $l !== ''
+        );
+        if (count($lines) > 1) return array_values($lines);
+    }
+
+    // Prioritas 2: format "1. teks 2. teks"
     if (preg_match('/\d+\.\s/', $teks)) {
         $parts = preg_split('/(?=\d+\.\s)/', $teks, -1, PREG_SPLIT_NO_EMPTY);
         $result = [];
@@ -49,13 +55,13 @@ function parsePoin(string $teks): array {
         if (count($result) > 1) return $result;
     }
 
-    // Format: "- teks - teks"
+    // Prioritas 3: format "- teks - teks"
     if (str_contains($teks, ' - ') || str_starts_with($teks, '- ')) {
         $parts = preg_split('/\s+-\s+/', ltrim($teks, '- '), -1, PREG_SPLIT_NO_EMPTY);
         if (count($parts) > 1) return array_map('trim', $parts);
     }
 
-    // Teks biasa — kembalikan sebagai satu elemen
+    // Teks biasa
     return [$teks];
 }
 @endphp
