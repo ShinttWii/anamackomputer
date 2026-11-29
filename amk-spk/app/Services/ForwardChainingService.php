@@ -46,19 +46,9 @@ class ForwardChainingService
                     continue;
                 }
 
-                // Cek apakah gejala yang dipilih memenuhi threshold aturan ini.
-                // Threshold: minimal 1 gejala ATAU lebih dari 50% gejala kondisi cocok
-                // — sehingga aturan dengan 1 gejala: harus cocok 1 (100%)
-                //   aturan dengan 2 gejala: cukup cocok 1 (50%)
-                //   aturan dengan 3 gejala: minimal cocok 2 (67%)
-                $gejalaMatch  = array_intersect($kondisiIds, $fakta);
-                $jumlahMatch  = count($gejalaMatch);
-                $jumlahKondisi = count($kondisiIds);
-
-                // Threshold: minimal 1 gejala cocok DAN
-                // memenuhi minimal 50% dari total kondisi (dibulatkan ke bawah, min 1)
-                $minCocok  = max(1, (int) ceil($jumlahKondisi * 0.5));
-                $terpenuhi = $jumlahMatch >= $minCocok;
+                // Cek apakah SEMUA kondisi gejala ada dalam fakta
+                $gejalaMatch = array_intersect($kondisiIds, $fakta);
+                $terpenuhi   = count($gejalaMatch) === count($kondisiIds);
 
                 if ($terpenuhi) {
                     $aturanFired[] = $aturan->id;
