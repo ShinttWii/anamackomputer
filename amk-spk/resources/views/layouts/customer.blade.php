@@ -136,9 +136,13 @@
 <a id="wa-float" href="https://wa.me/6285863437122" target="_blank" rel="noopener noreferrer"
    aria-label="Chat WhatsApp anaMac Komputer"
    title="Chat via WhatsApp">
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.5 31.5l7.94-2.06A15.44 15.44 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5z" fill="#25D366"/>
-    <path d="M23.5 20.1c-.3-.15-1.8-.9-2.08-.99-.28-.1-.49-.15-.7.15-.2.3-.8.99-.98 1.2-.18.2-.36.22-.66.07-.3-.14-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.14-.14.3-.36.44-.54.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.7-1.68-.95-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.14.2 2.1 3.2 5.08 4.5.71.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.34z" fill="#fff"/>
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background hijau bulat -->
+    <circle cx="24" cy="24" r="24" fill="#25D366"/>
+    <!-- Bubble chat WhatsApp -->
+    <path fill="#fff" d="M24 10C16.27 10 10 16.27 10 24c0 2.52.68 4.88 1.86 6.92L10 38l7.28-1.84A13.93 13.93 0 0024 38c7.73 0 14-6.27 14-14S31.73 10 24 10z"/>
+    <!-- Handset icon dalam bubble -->
+    <path fill="#25D366" d="M31.78 27.7c-.38-.19-2.24-1.1-2.59-1.23-.35-.12-.6-.19-.86.19-.25.38-1 1.23-1.22 1.48-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.23-2.11-2.61-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.09-.19-.86-2.07-1.18-2.83-.31-.74-.63-.64-.86-.65h-.73c-.25 0-.65.09-.99.47-.34.38-1.3 1.27-1.3 3.09 0 1.82 1.33 3.58 1.52 3.83.19.25 2.62 4 6.35 5.61.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.71-.1 2.19-.9 2.5-1.76.31-.87.31-1.61.22-1.76-.09-.16-.34-.25-.72-.44z"/>
   </svg>
   <span class="wa-tooltip">Hubungi Kami</span>
 </a>
@@ -151,7 +155,7 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #25D366;
+  background: transparent;
   box-shadow: 0 4px 16px rgba(37,211,102,.45), 0 2px 6px rgba(0,0,0,.15);
   display: flex;
   align-items: center;
@@ -166,7 +170,7 @@
 #wa-float:active  { cursor: grabbing; }
 #wa-float:hover   { box-shadow: 0 6px 24px rgba(37,211,102,.6); transform: scale(1.07); }
 #wa-float.dragging { transition: none; cursor: grabbing; }
-#wa-float svg     { width: 34px; height: 34px; pointer-events: none; }
+#wa-float svg     { width: 58px; height: 58px; pointer-events: none; border-radius: 50%; }
 
 /* Tooltip */
 .wa-tooltip {
