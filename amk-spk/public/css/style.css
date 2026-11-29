@@ -874,3 +874,111 @@ img { max-width: 100%; }
   .kode-badge   { font-size: .65rem; padding: .15rem .4rem; }
 }
 
+
+
+/* ══════════════════════════════════════════
+   DARK MODE — Beranda & Semua Halaman Customer
+══════════════════════════════════════════ */
+
+/* ── Section backgrounds ── */
+html.dark .sec-carakerja          { background: #1a1d2e !important; }
+html.dark .sec-keunggulan         { background: linear-gradient(180deg,#13162a 0%,#1a1d2e 100%) !important; }
+html.dark .sec-tentang            { background: linear-gradient(135deg,#111827 0%,#13162a 50%,#1a1d2e 100%) !important; }
+html.dark .sec-cta                { background: linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0c1322 100%) !important; }
+html.dark .hero-section           { background: var(--white) !important; }
+
+/* ── Step cards (Cara Kerja) ── */
+html.dark .step-card-amk {
+  background: #1e2130 !important;
+  border-color: #2e3347 !important;
+  color: var(--text-dark) !important;
+}
+html.dark .step-card-amk h5      { color: #e2e8f0 !important; }
+html.dark .step-card-amk p       { color: #94a3b8 !important; }
+html.dark .sic-1                  { background: #2a1f0e !important; }
+html.dark .sic-2                  { background: #0d2233 !important; }
+html.dark .sic-3                  { background: #1a2744 !important; }
+
+/* ── Keunggulan cards ── */
+html.dark .unggulan-card          { border-color: #2e3347 !important; }
+html.dark .uc-1                   { background: #2a1f0e !important; }
+html.dark .uc-2                   { background: #0d2233 !important; }
+html.dark .uc-3                   { background: #1a1d3a !important; }
+html.dark .uc-4                   { background: #0d2a1a !important; }
+html.dark .uc-icon                { background: #252838 !important; }
+
+/* ── Tentang cards ── */
+html.dark .tentang-card-mini      { background: #1e2130 !important; box-shadow: 0 2px 12px rgba(0,0,0,.3) !important; }
+
+/* ── Teks biru navy → putih di dark mode ── */
+html.dark .hero-h1,
+html.dark [style*="color:#172554"],
+html.dark [style*="color: #172554"],
+html.dark [style*="color:var(--navy)"],
+html.dark .text-navy              { color: #e2e8f0 !important; }
+
+html.dark .hs-num                 { color: var(--orange) !important; }
+html.dark .hs-lbl                 { color: rgba(255,255,255,.5) !important; }
+
+/* Stats bar di hero tetap gelap (sudah dark by default) */
+html.dark .hero-statsbar {
+  background: rgba(255,255,255,.07) !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+
+/* ── Section badge pills ── */
+html.dark .sbp-orange             { background: #2a1f0e !important; border-color: #7c4a10 !important; }
+html.dark .sbp-blue               { background: #0d2233 !important; border-color: #1a3d55 !important; color: #7dd3fc !important; }
+html.dark .sbp-green              { background: #0d2a1a !important; border-color: #166534 !important; color: #4ade80 !important; }
+
+/* ── Section title ── */
+html.dark .section-title          { color: #e2e8f0 !important; }
+html.dark .section-title span     { color: var(--orange) !important; }
+html.dark .section-line           { background: var(--orange) !important; }
+
+/* ── Info Kerusakan page ── */
+html.dark .k-card                 { background: #1e2130 !important; border-color: #2e3347 !important; }
+html.dark .k-card-head            { background: #252838 !important; border-bottom-color: #2e3347 !important; }
+html.dark .k-card h6              { color: #e2e8f0 !important; }
+html.dark .k-card p               { color: #94a3b8 !important; }
+
+/* ── Panduan page ── */
+html.dark .amk-card               { background: #1e2130 !important; border-color: #2e3347 !important; }
+html.dark .amk-card .p-4,
+html.dark .amk-card .p-3          { background: #1e2130 !important; }
+
+/* ── Konsultasi page ── */
+html.dark .gejala-item            { border-bottom-color: #2e3347 !important; }
+html.dark .gejala-item:hover      { background: #2a1f0e !important; }
+html.dark .gejala-item.selected   { background: #2a1f0e !important; }
+
+/* ── Hasil diagnosis ── */
+html.dark .hasil-header           { background: #0f172a !important; }
+html.dark .poin-list li           { color: #cbd5e1 !important; }
+
+/* ── General inline styles override ── */
+html.dark [style*="background:#fff"],
+html.dark [style*="background: #fff"],
+html.dark [style*="background:#ffffff"],
+html.dark [style*="background: #ffffff"],
+html.dark [style*="background:var(--white)"],
+html.dark [style*="background: var(--white)"]  { background: #1e2130 !important; }
+
+html.dark [style*="background:var(--page-bg)"],
+html.dark [style*="background: var(--page-bg)"] { background: #252838 !important; }
+
+html.dark [style*="border-color:var(--border)"],
+html.dark [style*="border: 1px solid var(--border)"],
+html.dark [style*="border:1px solid var(--border)"]  { border-color: #2e3347 !important; }
+
+html.dark [style*="color:var(--text-dark)"],
+html.dark [style*="color: var(--text-dark)"]  { color: #e2e8f0 !important; }
+
+html.dark [style*="color:var(--text-mid)"],
+html.dark [style*="color: var(--text-mid)"]   { color: #cbd5e1 !important; }
+
+html.dark [style*="color:var(--text-muted)"],
+html.dark [style*="color: var(--text-muted)"] { color: #94a3b8 !important; }
+
+html.dark [style*="color:var(--navy)"],
+html.dark [style*="color: var(--navy)"]       { color: #e2e8f0 !important; }
