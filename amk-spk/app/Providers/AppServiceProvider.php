@@ -21,10 +21,18 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         // Share nomor WhatsApp ke semua view layouts/customer
-        \Illuminate\Support\Facades\View::composer('layouts.customer', function ($view) {
+        View::composer('layouts.customer', function ($view) {
             $waNumber = \App\Models\SiteSetting::get('whatsapp_number', '085863437122');
-            // Normalkan ke format internasional (62xxx)
-            $waNumber = preg_replace('/^0/', '62', $waNumber);
+            // Normalkan ke format internasional tanpa + (62xxx)
+            // Handle: 08xxx → 628xxx | 628xxx → tetap | 8xxx → 628xxx | +628xxx → 628xxx
+            $waNumber = preg_replace('/\D/', '', $waNumber); // hapus non-digit dulu
+            if (str_starts_with($waNumber, '62')) {
+                // sudah benar: 628xxx
+            } elseif (str_starts_with($waNumber, '0')) {
+                $waNumber = '62' . substr($waNumber, 1); // 08xxx → 628xxx
+            } else {
+                $waNumber = '62' . $waNumber; // 8xxx → 628xxx
+            }
             $view->with('waNumber', $waNumber);
         });
 
