@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login Admin â€” aMK Panel</title>
+<title>Login Admin | Admin Panel aMK</title>
 {{-- Bootstrap Icons untuk ikon saja â€” tidak butuh Bootstrap CSS/JS --}}
 <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">

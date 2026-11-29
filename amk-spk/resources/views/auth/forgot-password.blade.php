@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lupa Password â€” aMK Panel</title>
+<title>Lupa Password | Admin Panel aMK</title>
 <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
