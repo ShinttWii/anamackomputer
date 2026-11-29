@@ -20,10 +20,13 @@ class SiteSetting extends Model
     }
 
     /**
-     * Simpan nilai setting.
+     * Simpan nilai setting — insert jika belum ada, update jika sudah ada.
      */
     public static function set(string $kunci, mixed $nilai): void
     {
-        static::where('kunci', $kunci)->update(['nilai' => $nilai]);
+        static::updateOrInsert(
+            ['kunci' => $kunci],
+            ['nilai' => $nilai, 'updated_at' => now()]
+        );
     }
 }
