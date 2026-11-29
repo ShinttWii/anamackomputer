@@ -24,17 +24,6 @@
   font-size: .85rem;
   line-height: 1.65;
   color: var(--text-mid);
-  display: flex;
-  align-items: flex-start;
-  gap: .4rem;
-}
-.poin-list li::before {
-  content: '›';
-  color: var(--orange);
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.5;
-  flex-shrink: 0;
 }
 </style>
 @endpush
