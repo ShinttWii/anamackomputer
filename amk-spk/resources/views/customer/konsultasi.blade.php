@@ -55,9 +55,20 @@
               </div>
             </div>
 
-            <div style="max-height:420px;overflow-y:auto;">
+            {{-- Search box --}}
+            <div class="p-3 border-bottom">
+              <div style="position:relative;">
+                <i class="bi bi-search" style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.9rem;pointer-events:none;"></i>
+                <input type="text" id="searchGejala"
+                       placeholder="Cari gejala kerusakan..."
+                       autocomplete="off"
+                       style="width:100%;padding:.55rem .9rem .55rem 2.4rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:.875rem;font-family:inherit;color:var(--text-dark);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;">
+              </div>
+            </div>
+
+            <div id="gejalaList" style="max-height:420px;overflow-y:auto;">
               @foreach($gejalas as $g)
-              <div class="gejala-item">
+              <div class="gejala-item" data-nama="{{ strtolower($g->nama) }} {{ strtolower($g->deskripsi ?? '') }}">
                 <input type="checkbox" name="gejala_ids[]" value="{{ $g->id }}"
                        class="gejala-checkbox" id="g{{ $g->id }}"
                        {{ in_array($g->id, old('gejala_ids', [])) ? 'checked' : '' }}>
@@ -72,6 +83,13 @@
                 </label>
               </div>
               @endforeach
+
+              {{-- Pesan tidak ditemukan --}}
+              <div id="noResult" style="display:none;padding:2rem;text-align:center;">
+                <i class="bi bi-search" style="font-size:2rem;color:var(--text-light);display:block;margin-bottom:.75rem;"></i>
+                <p class="text-muted mb-0" style="font-size:.875rem;">Gejala tidak ditemukan.</p>
+                <p class="text-muted mb-0" style="font-size:.78rem;">Coba kata kunci yang berbeda.</p>
+              </div>
             </div>
           </div>
 
@@ -97,3 +115,88 @@
   </div>
 </div>
 @endsection
+
+@push('styles')
+<style>
+#searchGejala:focus {
+  border-color: var(--orange) !important;
+  box-shadow: 0 0 0 3px rgba(242,140,40,.12) !important;
+}
+#searchGejala::placeholder { color: var(--text-light); }
+
+/* Highlight kata yang cocok */
+.gejala-item mark {
+  background: rgba(242,140,40,.25);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Dark mode search */
+html.dark #searchGejala {
+  background: #252838 !important;
+  border-color: var(--border) !important;
+  color: var(--text-dark) !important;
+}
+html.dark #searchGejala:focus {
+  border-color: var(--orange) !important;
+}
+</style>
+@endpush
+
+@push('scripts')
+<script>
+(function () {
+  'use strict';
+
+  var searchInput = document.getElementById('searchGejala');
+  var gejalaList  = document.getElementById('gejalaList');
+  var noResult    = document.getElementById('noResult');
+
+  if (!searchInput || !gejalaList) return;
+
+  // Semua item gejala
+  var items = Array.from(gejalaList.querySelectorAll('.gejala-item'));
+
+  searchInput.addEventListener('input', function () {
+    var keyword = this.value.trim().toLowerCase();
+    var visible = 0;
+
+    items.forEach(function (item) {
+      var teks = item.getAttribute('data-nama') || '';
+
+      if (keyword === '' || teks.includes(keyword)) {
+        item.style.display = '';
+        visible++;
+
+        // Highlight kata yang cocok di nama gejala
+        var namaEl = item.querySelector('.fw-500');
+        if (namaEl) {
+          var oriNama = namaEl.textContent;
+          if (keyword === '') {
+            namaEl.innerHTML = oriNama;
+          } else {
+            var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            namaEl.innerHTML = oriNama.replace(regex, '<mark>$1</mark>');
+          }
+        }
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    // Tampilkan pesan jika tidak ada yang cocok
+    noResult.style.display = (visible === 0) ? '' : 'none';
+  });
+
+  // Reset highlight saat input dikosongkan
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      this.value = '';
+      this.dispatchEvent(new Event('input'));
+      this.blur();
+    }
+  });
+})();
+</script>
+@endpush
