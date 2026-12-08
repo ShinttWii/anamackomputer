@@ -25,7 +25,7 @@ class PenyebabController extends Controller
             $query->where('kerusakan_id', $request->kerusakan_id);
         }
 
-        $penyebabs  = $query->orderBy('kode')->paginate(10)->withQueryString();
+        $penyebabs  = $query->orderByDesc('id')->paginate(10)->withQueryString();
         $kerusakans = Kerusakan::orderBy('kode')->get();
 
         return view('admin.penyebab.index', compact('penyebabs', 'kerusakans'));

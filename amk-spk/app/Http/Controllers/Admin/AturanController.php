@@ -20,7 +20,7 @@ class AturanController extends Controller
                   ->orWhereHas('kerusakan', fn($q) => $q->where('nama', 'like', "%{$search}%"));
         }
 
-        $aturans = $query->orderBy('kode')->paginate(10)->withQueryString();
+        $aturans = $query->orderByDesc('id')->paginate(10)->withQueryString();
         return view('admin.aturan.index', compact('aturans'));
     }
 

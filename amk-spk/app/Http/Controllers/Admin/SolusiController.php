@@ -25,7 +25,7 @@ class SolusiController extends Controller
             $query->where('kerusakan_id', $request->kerusakan_id);
         }
 
-        $solusIs    = $query->orderBy('kode')->paginate(10)->withQueryString();
+        $solusIs    = $query->orderByDesc('id')->paginate(10)->withQueryString();
         $kerusakans = Kerusakan::orderBy('kode')->get();
 
         return view('admin.solusi.index', compact('solusIs', 'kerusakans'));

@@ -20,7 +20,7 @@ class GejalaController extends Controller
             });
         }
 
-        $gejalas = $query->orderBy('kode')->paginate(10)->withQueryString();
+        $gejalas = $query->orderByDesc('id')->paginate(10)->withQueryString();
 
         return view('admin.gejala.index', compact('gejalas'));
     }

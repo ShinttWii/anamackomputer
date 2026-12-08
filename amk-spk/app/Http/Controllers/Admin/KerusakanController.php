@@ -20,7 +20,7 @@ class KerusakanController extends Controller
             });
         }
 
-        $kerusakans = $query->orderBy('kode')->paginate(10)->withQueryString();
+        $kerusakans = $query->orderByDesc('id')->paginate(10)->withQueryString();
 
         return view('admin.kerusakan.index', compact('kerusakans'));
     }
