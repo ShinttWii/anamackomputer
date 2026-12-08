@@ -18,8 +18,8 @@ class HasilController extends Controller
 
         $konsultasi = Konsultasi::with([
             'gejalas',
-            'kerusakan.penyebabs',
-            'kerusakan.solusIs',
+            'kerusakans.penyebabs',
+            'kerusakans.solusIs',
         ])->findOrFail($konsultasiId);
 
         return view('customer.hasil', compact('konsultasi'));

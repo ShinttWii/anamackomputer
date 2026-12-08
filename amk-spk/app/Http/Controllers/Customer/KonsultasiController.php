@@ -31,22 +31,30 @@ class KonsultasiController extends Controller
         $gejalaIds    = $request->input('gejala_ids');
         $modelMacbook = $request->input('model_macbook');
 
-        // Jalankan Forward Chaining
+        // Jalankan Forward Chaining — kembalikan SEMUA kerusakan yang aturannya terpenuhi
         $hasilList = $this->fc->diagnosa($gejalaIds);
 
-        // Ambil hasil pertama (kerusakan paling relevan)
-        $hasilKerusakan   = $hasilList[0] ?? null;
-        $statusDiagnosis  = $hasilKerusakan ? 'terdiagnosis' : 'tidak_terdiagnosis';
+        // Status diagnosis
+        $statusDiagnosis = count($hasilList) > 0 ? 'terdiagnosis' : 'tidak_terdiagnosis';
+
+        // Kerusakan utama (pertama) — untuk kolom lama hasil_kerusakan_id
+        $kerusakanUtama = $hasilList[0] ?? null;
 
         // Simpan konsultasi ke database
         $konsultasi = Konsultasi::create([
             'model_macbook'      => $modelMacbook ?: null,
-            'hasil_kerusakan_id' => $hasilKerusakan?->id,
+            'hasil_kerusakan_id' => $kerusakanUtama?->id,
             'status_diagnosis'   => $statusDiagnosis,
         ]);
 
         // Simpan gejala yang dipilih
         $konsultasi->gejalas()->attach($gejalaIds);
+
+        // Simpan SEMUA kerusakan hasil diagnosis ke tabel relasi
+        if (count($hasilList) > 0) {
+            $kerusakanIds = array_map(fn($k) => $k->id, $hasilList);
+            $konsultasi->kerusakans()->attach($kerusakanIds);
+        }
 
         // Simpan ke session untuk halaman hasil
         session(['konsultasi_id' => $konsultasi->id]);

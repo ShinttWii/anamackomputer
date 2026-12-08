@@ -11,41 +11,38 @@
 }
 .print-header { display: none; }
 
-/* List hasil parsing poin */
 .poin-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: .3rem;
 }
-.poin-list li {
-  font-size: .85rem;
-  line-height: 1.65;
-  color: var(--text-mid);
+.poin-list li { font-size: .85rem; line-height: 1.65; color: var(--text-mid); }
+
+/* Badge jumlah diagnosis */
+.diagnosis-count-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--orange-bg); border: 1px solid var(--orange-light);
+  color: var(--orange-dark); border-radius: 100px;
+  padding: .25rem .85rem; font-size: .78rem; font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Nomor urut kerusakan */
+.kerusakan-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--orange); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 800; flex-shrink: 0;
 }
 </style>
 @endpush
 
 @php
-/**
- * Parse teks menjadi array baris berdasarkan newline.
- * Fallback ke parsing pola angka/strip jika tidak ada newline.
- */
 function parsePoin(string $teks): array {
     $teks = trim($teks);
-
-    // Prioritas 1: split berdasarkan newline (enter di admin)
     if (str_contains($teks, "\n")) {
-        $lines = array_filter(
-            array_map('trim', explode("\n", $teks)),
-            fn($l) => $l !== ''
-        );
+        $lines = array_filter(array_map('trim', explode("\n", $teks)), fn($l) => $l !== '');
         if (count($lines) > 1) return array_values($lines);
     }
-
-    // Prioritas 2: format "1. teks 2. teks"
     if (preg_match('/\d+\.\s/', $teks)) {
         $parts = preg_split('/(?=\d+\.\s)/', $teks, -1, PREG_SPLIT_NO_EMPTY);
         $result = [];
@@ -55,16 +52,27 @@ function parsePoin(string $teks): array {
         }
         if (count($result) > 1) return $result;
     }
-
-    // Prioritas 3: format "- teks - teks"
     if (str_contains($teks, ' - ') || str_starts_with($teks, '- ')) {
         $parts = preg_split('/\s+-\s+/', ltrim($teks, '- '), -1, PREG_SPLIT_NO_EMPTY);
         if (count($parts) > 1) return array_map('trim', $parts);
     }
-
-    // Teks biasa
     return [$teks];
 }
+
+// Ambil semua kerusakan dari relasi many-to-many (mendukung multi-diagnosis)
+// Fallback ke relasi lama (kolom hasil_kerusakan_id) jika tabel baru belum ada
+try {
+    $hasilKerusakans = $konsultasi->kerusakans;
+} catch (\Exception $e) {
+    $hasilKerusakans = collect();
+}
+
+// Fallback: jika tabel konsultasi_kerusakans belum ada, pakai kolom lama
+if ($hasilKerusakans->isEmpty() && $konsultasi->kerusakan) {
+    $hasilKerusakans = collect([$konsultasi->kerusakan->load(['penyebabs', 'solusIs'])]);
+}
+
+$jumlahDiagnosis = $hasilKerusakans->count();
 @endphp
 
 @section('content')
@@ -86,19 +94,58 @@ function parsePoin(string $teks): array {
           <h1 class="section-title">Hasil <span>Diagnosis</span></h1>
         </div>
 
-        @if($konsultasi->status_diagnosis === 'terdiagnosis' && $konsultasi->kerusakan)
-          @php $k = $konsultasi->kerusakan; @endphp
+        @if($konsultasi->status_diagnosis === 'terdiagnosis' && $jumlahDiagnosis > 0)
 
-          {{-- TERDIAGNOSIS --}}
+          {{-- Jumlah diagnosis ditemukan --}}
+          <div class="text-center mb-3">
+            <div class="diagnosis-count-badge">
+              <i class="bi bi-check-circle-fill"></i>
+              {{ $jumlahDiagnosis }} Diagnosis Ditemukan
+            </div>
+          </div>
+
+          {{-- Info konsultasi --}}
+          <div class="amk-card mb-4 p-3">
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Tanggal</div>
+                <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->created_at->locale('id')->isoFormat('D MMM Y') }}</div>
+              </div>
+              <div class="col-sm-4">
+                <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Waktu</div>
+                <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->created_at->format('H:i') }} WIB</div>
+              </div>
+              @if($konsultasi->model_macbook)
+              <div class="col-sm-4">
+                <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Model</div>
+                <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->model_macbook }}</div>
+              </div>
+              @endif
+            </div>
+          </div>
+
+          {{-- Gejala yang dipilih --}}
+          <div class="amk-card mb-4 p-3">
+            <h6 class="fw-700 mb-2" style="font-size:.83rem;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;">
+              <i class="bi bi-list-check me-1 text-orange"></i>Gejala yang Dipilih
+            </h6>
+            <div>
+              @foreach($konsultasi->gejalas as $g)
+                <span class="gejala-badge"><i class="bi bi-check2"></i>{{ $g->nama }}</span>
+              @endforeach
+            </div>
+          </div>
+
+          {{-- Semua kerusakan yang terdiagnosis --}}
+          @foreach($hasilKerusakans as $idx => $k)
           <div class="amk-card mb-4 anim-scale-in" style="border-top:3px solid var(--orange);">
-            {{-- Header hasil --}}
+
+            {{-- Header kerusakan --}}
             <div class="hasil-header" style="background:var(--navy);padding:1.25rem 1.5rem;">
               <div class="d-flex align-items-center gap-3">
-                <div style="width:44px;height:44px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0;">
-                  <i class="bi bi-check-circle-fill" style="color:var(--orange);"></i>
-                </div>
+                <div class="kerusakan-num">{{ $idx + 1 }}</div>
                 <div>
-                  <div style="font-size:.72rem;opacity:.6;color:#fff;margin-bottom:.2rem;">Diagnosis ditemukan</div>
+                  <div style="font-size:.72rem;opacity:.6;color:#fff;margin-bottom:.2rem;">Kerusakan Terdiagnosis</div>
                   <h4 class="fw-800 mb-0" style="color:#fff;font-size:1.05rem;letter-spacing:-.01em;">{{ $k->nama }}</h4>
                   <span class="kode-badge mt-1 d-inline-block" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.2);">{{ $k->kode }}</span>
                 </div>
@@ -106,36 +153,6 @@ function parsePoin(string $teks): array {
             </div>
 
             <div class="p-4">
-
-              {{-- Info konsultasi --}}
-              <div class="row g-3 mb-4 pb-3" style="border-bottom:1px solid var(--border-light);">
-                <div class="col-sm-4">
-                  <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Tanggal</div>
-                  <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->created_at->locale('id')->isoFormat('D MMM Y') }}</div>
-                </div>
-                <div class="col-sm-4">
-                  <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Waktu</div>
-                  <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->created_at->format('H:i') }} WIB</div>
-                </div>
-                @if($konsultasi->model_macbook)
-                <div class="col-sm-4">
-                  <div class="text-muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Model</div>
-                  <div class="fw-600 mt-1" style="font-size:.875rem;">{{ $konsultasi->model_macbook }}</div>
-                </div>
-                @endif
-              </div>
-
-              {{-- Gejala --}}
-              <div class="mb-4">
-                <h6 class="fw-700 mb-2" style="font-size:.83rem;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;">
-                  <i class="bi bi-list-check me-1 text-orange"></i>Gejala yang Dipilih
-                </h6>
-                <div>
-                  @foreach($konsultasi->gejalas as $g)
-                    <span class="gejala-badge"><i class="bi bi-check2"></i>{{ $g->nama }}</span>
-                  @endforeach
-                </div>
-              </div>
 
               @if($k->deskripsi)
               <div class="mb-4">
@@ -157,9 +174,7 @@ function parsePoin(string $teks): array {
                   <div class="d-flex align-items-start gap-2 p-2 rounded" style="background:var(--page-bg);border:1px solid var(--border-light);">
                     <span class="kode-badge flex-shrink-0" style="font-size:.68rem;margin-top:1px;">{{ $p->kode }}</span>
                     @if(count($poinP) > 1)
-                      <ul class="poin-list">
-                        @foreach($poinP as $baris)<li>{{ $baris }}</li>@endforeach
-                      </ul>
+                      <ul class="poin-list">@foreach($poinP as $baris)<li>{{ $baris }}</li>@endforeach</ul>
                     @else
                       <span style="font-size:.85rem;line-height:1.6;">{{ $poinP[0] }}</span>
                     @endif
@@ -180,9 +195,7 @@ function parsePoin(string $teks): array {
                   <div class="d-flex align-items-start gap-2 p-2 rounded" style="background:var(--lblue-bg);border:1px solid var(--lblue-light);">
                     <span style="width:22px;height:22px;border-radius:50%;background:var(--lblue-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;margin-top:1px;">{{ $i+1 }}</span>
                     @if(count($poinS) > 1)
-                      <ul class="poin-list">
-                        @foreach($poinS as $baris)<li>{{ $baris }}</li>@endforeach
-                      </ul>
+                      <ul class="poin-list">@foreach($poinS as $baris)<li>{{ $baris }}</li>@endforeach</ul>
                     @else
                       <span style="font-size:.85rem;line-height:1.6;">{{ $poinS[0] }}</span>
                     @endif
@@ -192,12 +205,14 @@ function parsePoin(string $teks): array {
               </div>
               @endif
 
-              <div class="warning-note">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                Hasil ini merupakan <strong>diagnosis awal</strong>. Segera bawa MacBook Anda ke <strong>anaMac Komputer (aMK)</strong> untuk pemeriksaan langsung oleh teknisi.
-              </div>
-
             </div>
+          </div>
+          @endforeach
+
+          {{-- Warning note --}}
+          <div class="warning-note mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Hasil ini merupakan <strong>diagnosis awal</strong>. Segera bawa MacBook Anda ke <strong>anaMac Komputer (aMK)</strong> untuk pemeriksaan langsung oleh teknisi.
           </div>
 
         @else
