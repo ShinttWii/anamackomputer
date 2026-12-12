@@ -7,7 +7,7 @@
 
 **Objek:** Fungsi login, logout, dan reset password admin.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-01 | Login berhasil | Halaman Login Admin | Username: `admin` / Password: benar | Masuk ke halaman dashboard admin | Masuk ke halaman dashboard admin | Valid |
 | TC-02 | Login gagal — password salah | Halaman Login Admin | Username: `admin` / Password: salah | Pesan "Username atau password salah" tampil | Pesan "Username atau password salah" tampil | Valid |
@@ -26,7 +26,7 @@
 
 **Objek:** Fungsi tampilan statistik dan ringkasan data pada dashboard admin.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-11 | Tampil statistik | Halaman Dashboard | — | Jumlah kerusakan, gejala, aturan, dan konsultasi tampil sesuai data | Jumlah kerusakan, gejala, aturan, dan konsultasi tampil sesuai data | Valid |
 | TC-12 | Riwayat konsultasi terbaru | Halaman Dashboard | — | 5 konsultasi terbaru tampil dengan tanggal dan status diagnosis | 5 konsultasi terbaru tampil dengan tanggal dan status diagnosis | Valid |
@@ -38,7 +38,7 @@
 
 **Objek:** Fungsi tampilan halaman panduan penggunaan dan informasi kerusakan MacBook.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-14 | Buka halaman panduan | Halaman Panduan | — | Langkah-langkah penggunaan sistem tampil dengan benar | Langkah-langkah penggunaan sistem tampil dengan benar | Valid |
 | TC-15 | Daftar kerusakan tampil | Halaman Informasi Kerusakan | — | Seluruh data kerusakan MacBook tampil dalam bentuk kartu | Seluruh data kerusakan MacBook tampil dalam bentuk kartu | Valid |
@@ -51,7 +51,7 @@
 
 **Objek:** Fungsi pemilihan gejala, pencarian gejala, dan pemrosesan konsultasi diagnosis.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-18 | Daftar gejala tampil | Halaman Konsultasi | — | Seluruh gejala tampil dengan checkbox dan kode gejala | Seluruh gejala tampil dengan checkbox dan kode gejala | Valid |
 | TC-19 | Pilih gejala | Halaman Konsultasi | Centang satu atau lebih gejala | Checkbox tercentang dan counter jumlah dipilih bertambah | Checkbox tercentang dan counter jumlah dipilih bertambah | Valid |
@@ -68,7 +68,7 @@
 
 **Objek:** Fungsi tampilan hasil diagnosis berdasarkan metode Forward Chaining.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-26 | Satu diagnosis ditemukan | Halaman Hasil Diagnosis | Pilih gejala yang cocok tepat satu aturan | Satu kerusakan tampil dengan penyebab dan solusi | Satu kerusakan tampil dengan penyebab dan solusi | Valid |
 | TC-27 | Lebih dari satu diagnosis ditemukan | Halaman Hasil Diagnosis | Pilih gejala yang cocok lebih dari satu aturan | Semua kerusakan yang aturannya terpenuhi tampil dengan nomor urut | Semua kerusakan yang aturannya terpenuhi tampil dengan nomor urut | Valid |
@@ -83,7 +83,7 @@
 
 **Objek:** Fungsi mencetak hasil diagnosis sebagai dokumen.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-32 | Tombol cetak muncul | Halaman Hasil Diagnosis | Diagnosis berhasil ditemukan | Tombol "Cetak Hasil" tampil di halaman | Tombol "Cetak Hasil" tampil di halaman | Valid |
 | TC-33 | Dialog cetak muncul | Halaman Hasil Diagnosis | Klik tombol "Cetak Hasil" | Dialog cetak browser muncul | Dialog cetak browser muncul | Valid |
@@ -95,7 +95,7 @@
 
 **Objek:** Fungsi CRUD data kerusakan, gejala, penyebab, solusi, dan aturan diagnosis beserta pengurutan data terbaru.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-35 | Tambah kerusakan | Form Tambah Kerusakan | Data kerusakan lengkap | Data tersimpan dan muncul di urutan pertama daftar | Data tersimpan dan muncul di urutan pertama daftar | Valid |
 | TC-36 | Edit kerusakan | Form Edit Kerusakan | Data kerusakan yang diubah | Data berhasil diperbarui | Data berhasil diperbarui | Valid |
@@ -120,7 +120,7 @@
 
 **Objek:** Fungsi tampilan dan detail riwayat konsultasi customer.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-51 | Daftar riwayat tampil | Halaman Riwayat Konsultasi | — | Semua riwayat konsultasi tampil dengan tanggal, model MacBook, dan status diagnosis | Semua riwayat konsultasi tampil dengan tanggal, model MacBook, dan status diagnosis | Valid |
 | TC-52 | Detail riwayat — terdiagnosis | Halaman Detail Riwayat | Klik detail riwayat yang terdiagnosis | Gejala dipilih, kerusakan, penyebab, dan solusi tampil | Gejala dipilih, kerusakan, penyebab, dan solusi tampil | Valid |
@@ -132,7 +132,7 @@
 
 **Objek:** Fungsi dark mode, tombol WhatsApp floating, dan tampilan responsif.
 
-| ID | Skenario | Tampilan Website | Input | Expected Result | Actual Result | Status |
+| ID | Skenario | Tampilan Website | Input | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |----|----------|-----------------|-------|-----------------|---------------|--------|
 | TC-54 | Aktifkan dark mode | Semua Halaman Customer | Klik tombol ikon bulan di navbar | Seluruh tampilan beralih ke mode gelap | Seluruh tampilan beralih ke mode gelap | Valid |
 | TC-55 | Nonaktifkan dark mode | Semua Halaman Customer | Klik tombol ikon matahari di navbar | Tampilan kembali ke mode terang | Tampilan kembali ke mode terang | Valid |
