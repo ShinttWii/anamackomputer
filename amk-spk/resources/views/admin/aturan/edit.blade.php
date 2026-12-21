@@ -9,7 +9,6 @@
 <div class="admin-card"><div class="admin-card-body">
   <form method="POST" action="{{ route('admin.aturan.update', $aturan->id) }}" novalidate>
     @csrf @method('PUT')
-
     <div class="row g-3 mb-4">
       <div class="col-md-4">
         <label class="form-label">Kode Aturan <span class="text-danger">*</span></label>
@@ -28,6 +27,7 @@
       </div>
     </div>
 
+    {{-- Kondisi Gejala --}}
     <div class="mb-4">
       <label class="form-label fw-semibold">
         Kondisi Gejala (IF) <span class="text-danger">*</span>
@@ -35,19 +35,42 @@
       </label>
       @error('gejala_ids')<div class="alert alert-danger py-2 mb-2 small">{{ $message }}</div>@enderror
 
-      <div style="border:1.5px solid var(--gray-200);border-radius:10px;overflow:hidden;max-height:400px;overflow-y:auto;">
-        @foreach($gejalas as $g)
-        <label class="d-flex align-items-start gap-3 p-3 border-bottom" style="cursor:pointer;transition:background .15s;" onmouseover="this.style.background='var(--orange-bg)'" onmouseout="this.style.background=''">
-          <input type="checkbox" name="gejala_ids[]" value="{{ $g->id }}"
-                 class="flex-shrink-0 mt-1" style="width:16px;height:16px;accent-color:var(--orange);"
-                 {{ in_array($g->id, old('gejala_ids', $selectedGejala)) ? 'checked' : '' }}>
-          <div>
-            <span class="kode-badge" style="font-size:.7rem;">{{ $g->kode }}</span>
-            <span class="fw-medium small ms-1">{{ $g->nama }}</span>
-            @if($g->deskripsi)<div class="text-muted mt-1" style="font-size:.75rem;">{{ $g->deskripsi }}</div>@endif
+      <div style="border:1.5px solid var(--gray-200);border-radius:10px;overflow:hidden;">
+
+        {{-- Search --}}
+        <div style="padding:.6rem .75rem;border-bottom:1px solid var(--gray-200);background:var(--gray-50);">
+          <div style="position:relative;">
+            <i class="bi bi-search" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.85rem;pointer-events:none;"></i>
+            <input type="text" id="searchGejalaAturan"
+                   placeholder="Cari gejala..."
+                   autocomplete="off"
+                   style="width:100%;padding:.45rem .75rem .45rem 2.2rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:.82rem;font-family:inherit;color:var(--text-dark);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;">
           </div>
-        </label>
-        @endforeach
+        </div>
+
+        <div id="gejalaAturanList" style="max-height:400px;overflow-y:auto;">
+          @foreach($gejalas as $g)
+          <label class="d-flex align-items-start gap-3 p-3 border-bottom gejala-aturan-item"
+                 data-nama="{{ strtolower($g->nama) }}"
+                 style="cursor:pointer;transition:background .15s;margin:0;"
+                 onmouseover="this.style.background='var(--orange-bg)'"
+                 onmouseout="this.style.background=''">
+            <input type="checkbox" name="gejala_ids[]" value="{{ $g->id }}"
+                   class="flex-shrink-0 mt-1" style="width:16px;height:16px;accent-color:var(--orange);"
+                   {{ in_array($g->id, old('gejala_ids', $selectedGejala)) ? 'checked' : '' }}>
+            <div>
+              <span class="kode-badge" style="font-size:.7rem;">{{ $g->kode }}</span>
+              <span class="fw-medium small ms-1">{{ $g->nama }}</span>
+              @if($g->deskripsi)<div class="text-muted mt-1" style="font-size:.75rem;">{{ $g->deskripsi }}</div>@endif
+            </div>
+          </label>
+          @endforeach
+
+          <div id="noResultGejalaAturan" style="display:none;padding:1.5rem;text-align:center;">
+            <i class="bi bi-search" style="font-size:1.5rem;color:var(--text-light);display:block;margin-bottom:.5rem;"></i>
+            <p class="text-muted mb-0" style="font-size:.82rem;">Gejala tidak ditemukan.</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -59,3 +82,49 @@
 </div></div>
 </div></div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+  var input    = document.getElementById('searchGejalaAturan');
+  var list     = document.getElementById('gejalaAturanList');
+  var noResult = document.getElementById('noResultGejalaAturan');
+  if (!input || !list) return;
+
+  var items = Array.from(list.querySelectorAll('.gejala-aturan-item'));
+
+  input.addEventListener('input', function () {
+    var keyword = this.value.trim().toLowerCase();
+    var visible = 0;
+
+    items.forEach(function (item) {
+      var nama = item.getAttribute('data-nama') || '';
+      if (keyword === '' || nama.includes(keyword)) {
+        item.style.display = '';
+        visible++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    noResult.style.display = visible === 0 ? '' : 'none';
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      this.value = '';
+      this.dispatchEvent(new Event('input'));
+    }
+  });
+
+  input.addEventListener('focus', function () {
+    this.style.borderColor = 'var(--orange)';
+    this.style.boxShadow   = '0 0 0 3px rgba(242,140,40,.12)';
+  });
+  input.addEventListener('blur', function () {
+    this.style.borderColor = 'var(--border)';
+    this.style.boxShadow   = 'none';
+  });
+})();
+</script>
+@endpush
