@@ -35,11 +35,12 @@ class KerusakanController extends Controller
     {
         $request->validate([
             'kode'     => 'required|string|max:10|unique:kerusakans,kode',
-            'nama'     => 'required|string|max:150',
+            'nama'     => 'required|string|max:150|unique:kerusakans,nama',
             'deskripsi'=> 'nullable|string',
         ], [
             'kode.unique' => 'Kode kerusakan sudah digunakan.',
             'nama.required' => 'Nama kerusakan wajib diisi.',
+            'nama.unique' => 'Kerusakan dengan nama tersebut sudah ada.',
         ]);
 
         Kerusakan::create($request->only('kode', 'nama', 'deskripsi'));
@@ -60,8 +61,11 @@ class KerusakanController extends Controller
 
         $request->validate([
             'kode'     => 'required|string|max:10|unique:kerusakans,kode,' . $id,
-            'nama'     => 'required|string|max:150',
+            'nama'     => 'required|string|max:150|unique:kerusakans,nama,' . $id,
             'deskripsi'=> 'nullable|string',
+        ], [
+            'kode.unique' => 'Kode kerusakan sudah digunakan.',
+            'nama.unique' => 'Kerusakan dengan nama tersebut sudah ada.',
         ]);
 
         $kerusakan->update($request->only('kode', 'nama', 'deskripsi'));

@@ -35,8 +35,12 @@ class GejalaController extends Controller
     {
         $request->validate([
             'kode'      => 'required|string|max:10|unique:gejalas,kode',
-            'nama'      => 'required|string|max:200',
+            'nama'      => 'required|string|max:200|unique:gejalas,nama',
             'deskripsi' => 'nullable|string',
+        ], [
+            'kode.unique' => 'Kode gejala sudah digunakan.',
+            'nama.required' => 'Nama gejala wajib diisi.',
+            'nama.unique' => 'Gejala dengan nama tersebut sudah ada.',
         ]);
 
         Gejala::create($request->only('kode', 'nama', 'deskripsi'));
@@ -57,8 +61,11 @@ class GejalaController extends Controller
 
         $request->validate([
             'kode'      => 'required|string|max:10|unique:gejalas,kode,' . $id,
-            'nama'      => 'required|string|max:200',
+            'nama'      => 'required|string|max:200|unique:gejalas,nama,' . $id,
             'deskripsi' => 'nullable|string',
+        ], [
+            'kode.unique' => 'Kode gejala sudah digunakan.',
+            'nama.unique' => 'Gejala dengan nama tersebut sudah ada.',
         ]);
 
         $gejala->update($request->only('kode', 'nama', 'deskripsi'));

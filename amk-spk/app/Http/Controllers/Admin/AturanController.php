@@ -44,6 +44,19 @@ class AturanController extends Controller
             'gejala_ids.min'      => 'Pilih minimal satu gejala kondisi.',
         ]);
 
+        // Cek kombinasi kerusakan + gejala yang sama sudah ada
+        $gejalaIds = collect($request->gejala_ids)->map('intval')->sort()->values()->toArray();
+        $aturansSameKerusakan = \App\Models\Aturan::with('gejalas')
+            ->where('kerusakan_id', $request->kerusakan_id)->get();
+
+        foreach ($aturansSameKerusakan as $existing) {
+            $existingGejala = $existing->gejalas->pluck('id')->map('intval')->sort()->values()->toArray();
+            if ($existingGejala === $gejalaIds) {
+                return back()->withInput()
+                    ->withErrors(['gejala_ids' => 'Aturan dengan kombinasi kerusakan dan gejala yang sama sudah ada ('. $existing->kode .').']);
+            }
+        }
+
         $aturan = Aturan::create($request->only('kode', 'kerusakan_id'));
         $aturan->gejalas()->sync($request->gejala_ids);
 

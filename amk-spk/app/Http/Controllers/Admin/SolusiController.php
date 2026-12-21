@@ -43,7 +43,10 @@ class SolusiController extends Controller
         $request->validate([
             'kode'         => 'required|string|max:10|unique:solusis,kode',
             'kerusakan_id' => 'required|exists:kerusakans,id',
-            'deskripsi'    => 'required|string',
+            'deskripsi'    => 'required|string|unique:solusis,deskripsi,NULL,id,kerusakan_id,' . $request->kerusakan_id,
+        ], [
+            'kode.unique'      => 'Kode solusi sudah digunakan.',
+            'deskripsi.unique' => 'Solusi dengan deskripsi tersebut sudah ada untuk kerusakan ini.',
         ]);
 
         Solusi::create($request->only('kode', 'kerusakan_id', 'deskripsi'));
@@ -66,7 +69,10 @@ class SolusiController extends Controller
         $request->validate([
             'kode'         => 'required|string|max:10|unique:solusis,kode,' . $id,
             'kerusakan_id' => 'required|exists:kerusakans,id',
-            'deskripsi'    => 'required|string',
+            'deskripsi'    => 'required|string|unique:solusis,deskripsi,' . $id . ',id,kerusakan_id,' . $request->kerusakan_id,
+        ], [
+            'kode.unique'      => 'Kode solusi sudah digunakan.',
+            'deskripsi.unique' => 'Solusi dengan deskripsi tersebut sudah ada untuk kerusakan ini.',
         ]);
 
         $solusi->update($request->only('kode', 'kerusakan_id', 'deskripsi'));

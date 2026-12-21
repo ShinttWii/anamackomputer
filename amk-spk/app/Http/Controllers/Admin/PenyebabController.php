@@ -43,7 +43,10 @@ class PenyebabController extends Controller
         $request->validate([
             'kode'         => 'required|string|max:10|unique:penyebabs,kode',
             'kerusakan_id' => 'required|exists:kerusakans,id',
-            'deskripsi'    => 'required|string',
+            'deskripsi'    => 'required|string|unique:penyebabs,deskripsi,NULL,id,kerusakan_id,' . $request->kerusakan_id,
+        ], [
+            'kode.unique'      => 'Kode penyebab sudah digunakan.',
+            'deskripsi.unique' => 'Penyebab dengan deskripsi tersebut sudah ada untuk kerusakan ini.',
         ]);
 
         Penyebab::create($request->only('kode', 'kerusakan_id', 'deskripsi'));
@@ -66,7 +69,10 @@ class PenyebabController extends Controller
         $request->validate([
             'kode'         => 'required|string|max:10|unique:penyebabs,kode,' . $id,
             'kerusakan_id' => 'required|exists:kerusakans,id',
-            'deskripsi'    => 'required|string',
+            'deskripsi'    => 'required|string|unique:penyebabs,deskripsi,' . $id . ',id,kerusakan_id,' . $request->kerusakan_id,
+        ], [
+            'kode.unique'      => 'Kode penyebab sudah digunakan.',
+            'deskripsi.unique' => 'Penyebab dengan deskripsi tersebut sudah ada untuk kerusakan ini.',
         ]);
 
         $penyebab->update($request->only('kode', 'kerusakan_id', 'deskripsi'));
