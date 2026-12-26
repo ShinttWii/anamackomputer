@@ -27,7 +27,7 @@
 | KF-09 | Sistem harus menampilkan statistik jumlah data kerusakan, gejala, aturan, dan konsultasi secara real-time. |
 | KF-10 | Sistem harus menampilkan 5 riwayat konsultasi terbaru beserta tanggal dan status diagnosis. |
 | KF-11 | Sistem harus menampilkan 3 kerusakan yang paling sering terdiagnosis beserta jumlahnya. |
-| KF-12 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. |
+| KF-12 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. Informasi akun lainnya (username, nama lengkap) hanya dapat dilihat dan tidak dapat diubah. |
 | KF-13 | Sistem harus memungkinkan admin mengubah judul dan deskripsi hero pada halaman beranda. |
 | KF-14 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus logo toko. |
 | KF-15 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus banner hero halaman beranda. |

@@ -205,10 +205,11 @@
 | Komponen | Keterangan |
 |----------|------------|
 | **Aktor** | Admin |
-| **Deskripsi** | Admin mengubah informasi akun termasuk email dengan verifikasi OTP. |
+| **Deskripsi** | Admin melihat informasi akun dan mengubah alamat email dengan verifikasi OTP. |
 | **Pra-kondisi** | Admin sudah login. |
-| **Alur Normal** | 1. Admin membuka halaman Akun. 2. Admin mengubah data yang diinginkan. 3. Jika ganti email: sistem kirim OTP verifikasi. 4. Admin memasukkan OTP yang benar. 5. Data berhasil diperbarui. |
-| **Pasca-kondisi** | Informasi profil admin berhasil diperbarui. |
+| **Alur Normal** | 1. Admin membuka halaman Akun. 2. Sistem menampilkan informasi akun (username, nama lengkap, email) yang hanya bisa dilihat. 3. Admin memasukkan email baru pada form ubah email. 4. Sistem mengirim OTP verifikasi ke email baru. 5. Admin memasukkan OTP yang benar. 6. Email berhasil diperbarui. |
+| **Alur Alternatif** | Jika OTP salah atau kedaluwarsa, sistem menampilkan pesan kesalahan. |
+| **Pasca-kondisi** | Alamat email admin berhasil diperbarui, informasi akun lainnya tidak berubah. |
 
 ---
 
