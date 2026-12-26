@@ -82,7 +82,7 @@
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
 | KF-38 | Sistem harus menampilkan tombol cetak hasil hanya jika diagnosis berhasil ditemukan. |
-| KF-39 | Sistem harus menyediakan fitur cetak hasil diagnosis yang dapat dicetak melalui dialog cetak browser. |
+| KF-39 | Sistem harus menyediakan fitur cetak hasil diagnosis melalui dialog cetak browser. |
 | KF-40 | Sistem harus menyembunyikan elemen navigasi, tombol aksi, dan elemen non-konten saat halaman dicetak. |
 
 ---
@@ -115,94 +115,37 @@
 
 ## B. Kebutuhan Non-Fungsional
 
-### 1. Modul Autentikasi
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-01 | Password admin harus disimpan dalam bentuk terenkripsi menggunakan algoritma bcrypt. |
-| KNF-02 | Halaman admin harus dilindungi autentikasi — pengguna yang belum login tidak dapat mengakses halaman admin. |
-| KNF-03 | Kode OTP harus memiliki batas waktu kedaluwarsa 2 menit untuk menjaga keamanan akun. |
-| KNF-04 | Sistem harus menggunakan token CSRF pada setiap formulir untuk mencegah serangan Cross-Site Request Forgery. |
-
----
-
-### 2. Modul Dashboard
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-05 | Statistik pada dashboard harus mencerminkan data terkini dari database secara akurat. |
-| KNF-06 | File gambar yang diunggah (logo dan banner) harus divalidasi format (PNG, JPG, SVG, WEBP) dan ukuran maksimal. |
-| KNF-07 | Halaman dashboard harus dapat dimuat dalam waktu tidak lebih dari 5 detik. |
-
----
-
-### 3. Modul Panduan dan Informasi MacBook
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-08 | Halaman panduan dan informasi harus dapat diakses tanpa login oleh customer. |
-| KNF-09 | Tampilan informasi kerusakan harus responsif pada perangkat desktop dan smartphone. |
-
----
-
-### 4. Modul Konsultasi
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-10 | Fitur pencarian gejala harus merespons secara real-time tanpa jeda yang terasa oleh pengguna. |
-| KNF-11 | Daftar gejala harus dapat discroll dengan nyaman pada layar kecil (smartphone). |
-| KNF-12 | Halaman konsultasi harus dapat diakses tanpa login atau pendaftaran akun oleh customer. |
-
----
-
-### 5. Modul Hasil Diagnosis
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-13 | Proses diagnosis Forward Chaining harus selesai dan menampilkan hasil dalam waktu tidak lebih dari 3 detik. |
-| KNF-14 | Riwayat konsultasi harus tersimpan secara permanen di database meskipun terjadi gangguan sesi. |
-| KNF-15 | Halaman hasil harus menampilkan peringatan bahwa hasil diagnosis bersifat perkiraan awal. |
-
----
-
-### 6. Modul Cetak Hasil
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-16 | Tampilan cetak harus bersih dan hanya menampilkan konten diagnosis tanpa elemen antarmuka website. |
-| KNF-17 | Fitur cetak harus kompatibel dengan fungsi cetak bawaan browser (Chrome, Firefox, Edge). |
-
----
-
-### 7. Modul Pengelolaan Data
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-18 | Sistem harus memvalidasi seluruh input sebelum diproses untuk mencegah data tidak valid masuk ke database. |
-| KNF-19 | Operasi hapus data harus mempertimbangkan relasi antar tabel agar tidak merusak integritas data. |
-| KNF-20 | Daftar data harus mendukung pagination untuk memudahkan navigasi data yang banyak. |
-
----
-
-### 8. Modul Riwayat Konsultasi
-
-| Kode | Kebutuhan Non-Fungsional |
-|------|--------------------------|
-| KNF-21 | Data riwayat konsultasi harus ditampilkan dalam urutan terbaru ke terlama. |
-| KNF-22 | Halaman riwayat harus hanya dapat diakses oleh admin yang sudah login. |
+| Kode | Aspek | Kebutuhan Non-Fungsional |
+|------|-------|--------------------------|
+| KNF-01 | Keamanan | Password admin harus disimpan dalam bentuk terenkripsi menggunakan algoritma bcrypt. |
+| KNF-02 | Keamanan | Halaman admin harus dilindungi autentikasi — pengguna yang belum login tidak dapat mengakses halaman admin. |
+| KNF-03 | Keamanan | Kode OTP harus memiliki batas waktu kedaluwarsa 2 menit untuk menjaga keamanan akun. |
+| KNF-04 | Keamanan | Sistem harus menggunakan token CSRF pada setiap formulir untuk mencegah serangan Cross-Site Request Forgery. |
+| KNF-05 | Keamanan | File gambar yang diunggah harus divalidasi format dan ukuran sebelum disimpan ke server. |
+| KNF-06 | Kinerja | Halaman website harus dapat dimuat dalam waktu tidak lebih dari 5 detik pada koneksi internet normal. |
+| KNF-07 | Kinerja | Proses diagnosis Forward Chaining harus selesai dan menampilkan hasil dalam waktu tidak lebih dari 3 detik. |
+| KNF-08 | Kinerja | Fitur pencarian gejala harus merespons secara real-time tanpa jeda yang terasa oleh pengguna. |
+| KNF-09 | Kegunaan | Antarmuka sistem harus intuitif dan mudah digunakan tanpa pelatihan khusus. |
+| KNF-10 | Kegunaan | Sistem harus menampilkan pesan kesalahan yang jelas untuk setiap input yang tidak valid. |
+| KNF-11 | Kegunaan | Sistem harus menyediakan fitur mode gelap yang dapat diaktifkan dan dinonaktifkan oleh pengguna. |
+| KNF-12 | Kegunaan | Preferensi mode tampilan pengguna harus tersimpan dan diterapkan secara otomatis pada kunjungan berikutnya. |
+| KNF-13 | Keandalan | Sistem harus mampu menangani kesalahan input tanpa menyebabkan sistem berhenti bekerja. |
+| KNF-14 | Keandalan | Data konsultasi harus tersimpan secara permanen di database meskipun terjadi gangguan sesi. |
+| KNF-15 | Keandalan | Operasi hapus data harus mempertimbangkan relasi antar tabel agar tidak merusak integritas data. |
+| KNF-16 | Responsivitas | Tampilan sistem harus responsif dan dapat diakses dengan baik pada perangkat desktop, tablet, dan smartphone. |
+| KNF-17 | Responsivitas | Elemen antarmuka harus menyesuaikan ukuran layar secara otomatis tanpa mengurangi fungsionalitas. |
+| KNF-18 | Pemeliharaan | Sistem harus dibangun menggunakan framework Laravel 11 dengan arsitektur MVC. |
+| KNF-19 | Pemeliharaan | Struktur database harus dikelola menggunakan Laravel Migration untuk memudahkan perubahan skema. |
+| KNF-20 | Portabilitas | Sistem harus dapat dijalankan di lingkungan lokal (XAMPP) maupun di platform cloud (Railway). |
+| KNF-21 | Portabilitas | Sistem harus kompatibel dengan PHP versi 8.2 ke atas dan MySQL/MariaDB. |
+| KNF-22 | Aksesibilitas | Sistem dapat diakses tanpa login atau pendaftaran akun oleh customer. |
 
 ---
 
 ## Ringkasan
 
-| No | Modul | KF | KNF |
-|----|-------|----|-----|
-| 1 | Autentikasi | 8 | 4 |
-| 2 | Dashboard | 10 | 3 |
-| 3 | Panduan dan Informasi MacBook | 4 | 2 |
-| 4 | Konsultasi | 7 | 3 |
-| 5 | Hasil Diagnosis | 8 | 3 |
-| 6 | Cetak Hasil | 3 | 2 |
-| 7 | Pengelolaan Data | 9 | 3 |
-| 8 | Riwayat Konsultasi | 3 | 2 |
-| | **Total** | **52** | **22** |
+| Kategori | Jumlah |
+|----------|--------|
+| Kebutuhan Fungsional | 52 |
+| Kebutuhan Non-Fungsional | 22 |
+| **Total** | **74** |
