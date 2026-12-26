@@ -5,211 +5,204 @@
 
 ## A. Kebutuhan Fungsional
 
-Kebutuhan fungsional mendeskripsikan fungsi-fungsi yang harus dimiliki oleh sistem.
+### 1. Modul Autentikasi
 
----
-
-### 1. Modul Autentikasi Admin
-
-| Kode | Kebutuhan |
-|------|-----------|
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
 | KF-01 | Sistem harus dapat memverifikasi identitas admin melalui username dan password. |
 | KF-02 | Sistem harus menampilkan pesan kesalahan jika username atau password yang dimasukkan tidak valid. |
-| KF-03 | Sistem harus dapat mengakhiri sesi admin (logout) dan menghapus data sesi. |
-| KF-04 | Sistem harus menyediakan fitur lupa password dengan pengiriman kode OTP 6 digit ke email admin. |
-| KF-05 | Sistem harus memvalidasi kode OTP dengan batas waktu 2 menit. |
-| KF-06 | Sistem harus memungkinkan admin mengganti password baru setelah OTP terverifikasi. |
+| KF-03 | Sistem harus memvalidasi bahwa form login tidak boleh dikosongkan. |
+| KF-04 | Sistem harus dapat mengakhiri sesi admin (logout) dan menghapus data sesi. |
+| KF-05 | Sistem harus menyediakan fitur lupa password dengan pengiriman kode OTP 6 digit ke email admin. |
+| KF-06 | Sistem harus memvalidasi kode OTP dengan batas waktu kedaluwarsa 2 menit. |
+| KF-07 | Sistem harus menampilkan pesan kesalahan jika kode OTP yang dimasukkan tidak sesuai. |
+| KF-08 | Sistem harus memungkinkan admin membuat password baru setelah OTP berhasil diverifikasi. |
 
 ---
 
-### 2. Modul Beranda Customer
+### 2. Modul Dashboard
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-07 | Sistem harus menampilkan halaman beranda dengan informasi jumlah kerusakan, gejala, aturan, dan konsultasi. |
-| KF-08 | Sistem harus menampilkan tombol navigasi menuju halaman konsultasi dan panduan. |
-| KF-09 | Sistem harus menampilkan konten hero yang dapat dikelola oleh admin (judul, deskripsi, logo, banner). |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-09 | Sistem harus menampilkan statistik jumlah data kerusakan, gejala, aturan, dan konsultasi secara real-time. |
+| KF-10 | Sistem harus menampilkan 5 riwayat konsultasi terbaru beserta tanggal dan status diagnosis. |
+| KF-11 | Sistem harus menampilkan 3 kerusakan yang paling sering terdiagnosis beserta jumlahnya. |
+| KF-12 | Sistem harus memungkinkan admin melihat dan mengubah informasi profil (username, nama lengkap, email). |
+| KF-13 | Sistem harus memungkinkan admin mengganti password akun melalui halaman profil. |
+| KF-14 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. |
+| KF-15 | Sistem harus memungkinkan admin mengubah judul dan deskripsi hero pada halaman beranda. |
+| KF-16 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus logo toko. |
+| KF-17 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus banner hero halaman beranda. |
+| KF-18 | Sistem harus memungkinkan admin mengubah nomor WhatsApp yang tampil di tombol floating customer. |
 
 ---
 
 ### 3. Modul Panduan dan Informasi MacBook
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-10 | Sistem harus menampilkan halaman panduan berisi langkah-langkah penggunaan sistem diagnosis. |
-| KF-11 | Sistem harus menampilkan daftar kerusakan MacBook beserta penyebab dan solusi dalam halaman informasi. |
-| KF-12 | Sistem harus menampilkan deskripsi penyebab dan solusi per baris sesuai format yang diinput admin. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-19 | Sistem harus menampilkan halaman panduan berisi langkah-langkah penggunaan sistem diagnosis. |
+| KF-20 | Sistem harus menampilkan daftar kerusakan MacBook dalam bentuk kartu pada halaman informasi. |
+| KF-21 | Sistem harus menampilkan penyebab kerusakan per baris sesuai format yang diinput admin. |
+| KF-22 | Sistem harus menampilkan solusi penanganan per baris sesuai format yang diinput admin. |
 
 ---
 
 ### 4. Modul Konsultasi
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-13 | Sistem harus menampilkan seluruh daftar gejala kerusakan MacBook dengan checkbox. |
-| KF-14 | Sistem harus menyediakan fitur pencarian gejala secara real-time berdasarkan kata kunci. |
-| KF-15 | Sistem harus memvalidasi bahwa customer memilih minimal satu gejala sebelum proses diagnosis. |
-| KF-16 | Sistem harus menyediakan kolom opsional untuk memasukkan model MacBook. |
-| KF-17 | Sistem harus mempertahankan gejala yang sudah dipilih meskipun kata kunci pencarian diubah. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-23 | Sistem harus menampilkan seluruh daftar gejala kerusakan MacBook dengan checkbox. |
+| KF-24 | Sistem harus menampilkan counter jumlah gejala yang telah dipilih secara real-time. |
+| KF-25 | Sistem harus menyediakan fitur pencarian gejala secara real-time berdasarkan kata kunci. |
+| KF-26 | Sistem harus menampilkan pesan "Gejala tidak ditemukan" jika kata kunci tidak cocok dengan gejala manapun. |
+| KF-27 | Sistem harus mempertahankan gejala yang sudah dipilih meskipun kata kunci pencarian diubah atau dihapus. |
+| KF-28 | Sistem harus memvalidasi bahwa customer memilih minimal satu gejala sebelum proses diagnosis dijalankan. |
+| KF-29 | Sistem harus menyediakan kolom opsional untuk memasukkan model MacBook. |
 
 ---
 
-### 5. Modul Diagnosis Forward Chaining
+### 5. Modul Hasil Diagnosis
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-18 | Sistem harus memproses seluruh gejala yang dipilih customer menggunakan metode Forward Chaining. |
-| KF-19 | Sistem harus mencocokkan gejala dengan aturan yang tersimpan di database secara AND logic — semua kondisi gejala dalam satu aturan harus terpenuhi. |
-| KF-20 | Sistem harus menampilkan seluruh kerusakan yang aturannya terpenuhi jika lebih dari satu aturan cocok. |
-| KF-21 | Sistem harus menampilkan pesan "Diagnosis Tidak Ditemukan" apabila tidak ada aturan yang terpenuhi. |
-| KF-22 | Sistem harus menyimpan riwayat konsultasi beserta gejala yang dipilih dan hasil diagnosis ke database. |
-
----
-
-### 6. Modul Hasil Diagnosis
-
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-23 | Sistem harus menampilkan nama kerusakan, kode kerusakan, penyebab, dan solusi penanganan awal. |
-| KF-24 | Sistem harus menampilkan daftar gejala yang dipilih customer pada halaman hasil. |
-| KF-25 | Sistem harus menyediakan tombol untuk melakukan konsultasi ulang. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-30 | Sistem harus memproses gejala yang dipilih menggunakan metode Forward Chaining. |
+| KF-31 | Sistem harus mencocokkan gejala dengan aturan secara AND logic — semua kondisi gejala dalam satu aturan harus terpenuhi. |
+| KF-32 | Sistem harus menampilkan seluruh kerusakan yang aturannya terpenuhi jika lebih dari satu aturan cocok. |
+| KF-33 | Sistem harus menampilkan pesan "Diagnosis Tidak Ditemukan" apabila tidak ada aturan yang terpenuhi. |
+| KF-34 | Sistem harus menampilkan nama kerusakan, kode kerusakan, penyebab, dan solusi penanganan awal. |
+| KF-35 | Sistem harus menampilkan daftar gejala yang dipilih customer pada halaman hasil diagnosis. |
+| KF-36 | Sistem harus menyimpan riwayat konsultasi beserta gejala dan hasil diagnosis ke database. |
+| KF-37 | Sistem harus menyediakan tombol untuk melakukan konsultasi ulang. |
 
 ---
 
-### 7. Modul Cetak Hasil
+### 6. Modul Cetak Hasil
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-26 | Sistem harus menyediakan fitur cetak hasil diagnosis dalam format yang dapat dicetak oleh browser. |
-| KF-27 | Sistem harus menyembunyikan elemen navigasi dan tombol aksi saat halaman dicetak. |
-
----
-
-### 8. Modul Pengelolaan Data Master
-
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-28 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data kerusakan. |
-| KF-29 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data gejala. |
-| KF-30 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data penyebab kerusakan. |
-| KF-31 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data solusi kerusakan. |
-| KF-32 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus aturan diagnosis. |
-| KF-33 | Sistem harus mencegah penambahan data dengan nama yang sama (duplikat) pada setiap modul data. |
-| KF-34 | Sistem harus menampilkan data terbaru di urutan paling atas pada setiap daftar data. |
-| KF-35 | Sistem harus menyediakan fitur pencarian gejala real-time pada form tambah dan edit aturan diagnosis. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-38 | Sistem harus menampilkan tombol cetak hasil hanya jika diagnosis berhasil ditemukan. |
+| KF-39 | Sistem harus menyediakan fitur cetak hasil diagnosis yang dapat dicetak melalui dialog cetak browser. |
+| KF-40 | Sistem harus menyembunyikan elemen navigasi, tombol aksi, dan elemen non-konten saat halaman dicetak. |
 
 ---
 
-### 9. Modul Riwayat Konsultasi
+### 7. Modul Pengelolaan Data
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-36 | Sistem harus menampilkan seluruh riwayat konsultasi beserta tanggal, model MacBook, dan status diagnosis. |
-| KF-37 | Sistem harus menampilkan detail riwayat konsultasi mencakup gejala dipilih, hasil diagnosis, penyebab, dan solusi. |
-
----
-
-### 10. Modul Kelola Konten
-
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-38 | Sistem harus memungkinkan admin mengubah judul dan deskripsi hero pada halaman beranda. |
-| KF-39 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus logo toko. |
-| KF-40 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus banner hero. |
-| KF-41 | Sistem harus memungkinkan admin mengubah nomor WhatsApp yang tampil di tombol floating. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-41 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data kerusakan. |
+| KF-42 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data gejala. |
+| KF-43 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data penyebab kerusakan. |
+| KF-44 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data solusi kerusakan. |
+| KF-45 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus aturan diagnosis. |
+| KF-46 | Sistem harus menyediakan fitur pencarian gejala real-time pada form tambah dan edit aturan diagnosis. |
+| KF-47 | Sistem harus mencegah penambahan data dengan nama yang sama pada setiap modul data. |
+| KF-48 | Sistem harus menampilkan data terbaru di urutan paling atas pada setiap daftar data. |
+| KF-49 | Sistem harus memvalidasi bahwa aturan diagnosis memiliki minimal satu gejala kondisi. |
 
 ---
 
-### 11. Modul Profil Admin
+### 8. Modul Riwayat Konsultasi
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KF-42 | Sistem harus menampilkan informasi profil admin (username, nama lengkap, email). |
-| KF-43 | Sistem harus memungkinkan admin mengganti password akun. |
-| KF-44 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. |
+| Kode | Kebutuhan Fungsional |
+|------|----------------------|
+| KF-50 | Sistem harus menampilkan seluruh riwayat konsultasi beserta tanggal, model MacBook, dan status diagnosis. |
+| KF-51 | Sistem harus menampilkan detail riwayat konsultasi mencakup gejala yang dipilih, hasil kerusakan, penyebab, dan solusi. |
+| KF-52 | Sistem harus membedakan tampilan detail antara riwayat yang terdiagnosis dan tidak terdiagnosis. |
 
 ---
 
 ## B. Kebutuhan Non-Fungsional
 
-Kebutuhan non-fungsional mendeskripsikan batasan dan kualitas sistem di luar fungsi utamanya.
+### 1. Modul Autentikasi
+
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-01 | Password admin harus disimpan dalam bentuk terenkripsi menggunakan algoritma bcrypt. |
+| KNF-02 | Halaman admin harus dilindungi autentikasi — pengguna yang belum login tidak dapat mengakses halaman admin. |
+| KNF-03 | Kode OTP harus memiliki batas waktu kedaluwarsa 2 menit untuk menjaga keamanan akun. |
+| KNF-04 | Sistem harus menggunakan token CSRF pada setiap formulir untuk mencegah serangan Cross-Site Request Forgery. |
 
 ---
 
-### 1. Kegunaan (Usability)
+### 2. Modul Dashboard
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-01 | Antarmuka sistem harus intuitif dan mudah digunakan tanpa pelatihan khusus oleh customer maupun admin. |
-| KNF-02 | Sistem harus menyediakan pesan kesalahan yang jelas dan informatif untuk setiap input yang tidak valid. |
-| KNF-03 | Sistem harus menyediakan fitur mode gelap (dark mode) yang dapat diaktifkan dan dinonaktifkan oleh pengguna. |
-| KNF-04 | Preferensi mode tampilan pengguna harus tersimpan dan diterapkan secara otomatis pada kunjungan berikutnya. |
-
----
-
-### 2. Keandalan (Reliability)
-
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-05 | Sistem harus mampu menangani kesalahan input tanpa menyebabkan sistem berhenti bekerja. |
-| KNF-06 | Data konsultasi harus tersimpan secara permanen di database meskipun terjadi gangguan sesi. |
-| KNF-07 | Sistem harus memvalidasi seluruh input sebelum diproses untuk mencegah data tidak valid masuk ke database. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-05 | Statistik pada dashboard harus mencerminkan data terkini dari database secara akurat. |
+| KNF-06 | File gambar yang diunggah (logo dan banner) harus divalidasi format (PNG, JPG, SVG, WEBP) dan ukuran maksimal. |
+| KNF-07 | Halaman dashboard harus dapat dimuat dalam waktu tidak lebih dari 5 detik. |
 
 ---
 
-### 3. Kinerja (Performance)
+### 3. Modul Panduan dan Informasi MacBook
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-08 | Halaman website harus dapat dimuat dalam waktu tidak lebih dari 5 detik pada koneksi internet normal. |
-| KNF-09 | Proses diagnosis Forward Chaining harus selesai dan menampilkan hasil dalam waktu tidak lebih dari 3 detik. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-08 | Halaman panduan dan informasi harus dapat diakses tanpa login oleh customer. |
+| KNF-09 | Tampilan informasi kerusakan harus responsif pada perangkat desktop dan smartphone. |
+
+---
+
+### 4. Modul Konsultasi
+
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
 | KNF-10 | Fitur pencarian gejala harus merespons secara real-time tanpa jeda yang terasa oleh pengguna. |
+| KNF-11 | Daftar gejala harus dapat discroll dengan nyaman pada layar kecil (smartphone). |
+| KNF-12 | Halaman konsultasi harus dapat diakses tanpa login atau pendaftaran akun oleh customer. |
 
 ---
 
-### 4. Keamanan (Security)
+### 5. Modul Hasil Diagnosis
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-11 | Halaman admin harus dilindungi autentikasi — pengguna yang belum login tidak dapat mengakses halaman admin. |
-| KNF-12 | Password admin harus disimpan dalam bentuk terenkripsi menggunakan algoritma bcrypt. |
-| KNF-13 | Sistem harus menggunakan token CSRF pada setiap formulir untuk mencegah serangan Cross-Site Request Forgery. |
-| KNF-14 | Kode OTP harus memiliki batas waktu kedaluwarsa 2 menit untuk menjaga keamanan akun admin. |
-| KNF-15 | File yang diunggah harus divalidasi format dan ukurannya sebelum disimpan ke server. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-13 | Proses diagnosis Forward Chaining harus selesai dan menampilkan hasil dalam waktu tidak lebih dari 3 detik. |
+| KNF-14 | Riwayat konsultasi harus tersimpan secara permanen di database meskipun terjadi gangguan sesi. |
+| KNF-15 | Halaman hasil harus menampilkan peringatan bahwa hasil diagnosis bersifat perkiraan awal. |
 
 ---
 
-### 5. Pemeliharaan (Maintainability)
+### 6. Modul Cetak Hasil
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-16 | Sistem harus dibangun menggunakan framework Laravel 11 dengan arsitektur MVC untuk kemudahan pemeliharaan. |
-| KNF-17 | Struktur database harus dikelola menggunakan Laravel Migration untuk memudahkan perubahan skema. |
-| KNF-18 | Kode program harus terstruktur dengan pemisahan logika bisnis, controller, dan tampilan yang jelas. |
-
----
-
-### 6. Portabilitas (Portability)
-
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-19 | Sistem harus dapat dijalankan di lingkungan lokal (XAMPP) maupun di platform cloud (Railway). |
-| KNF-20 | Sistem harus kompatibel dengan PHP versi 8.2 ke atas dan MySQL/MariaDB. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-16 | Tampilan cetak harus bersih dan hanya menampilkan konten diagnosis tanpa elemen antarmuka website. |
+| KNF-17 | Fitur cetak harus kompatibel dengan fungsi cetak bawaan browser (Chrome, Firefox, Edge). |
 
 ---
 
-### 7. Responsivitas (Responsiveness)
+### 7. Modul Pengelolaan Data
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-21 | Tampilan sistem harus responsif dan dapat diakses dengan baik pada perangkat desktop, tablet, dan smartphone. |
-| KNF-22 | Elemen antarmuka harus menyesuaikan ukuran layar secara otomatis tanpa mengurangi fungsionalitas. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-18 | Sistem harus memvalidasi seluruh input sebelum diproses untuk mencegah data tidak valid masuk ke database. |
+| KNF-19 | Operasi hapus data harus mempertimbangkan relasi antar tabel agar tidak merusak integritas data. |
+| KNF-20 | Daftar data harus mendukung pagination untuk memudahkan navigasi data yang banyak. |
 
 ---
 
-### 8. Aksesibilitas (Accessibility)
+### 8. Modul Riwayat Konsultasi
 
-| Kode | Kebutuhan |
-|------|-----------|
-| KNF-23 | Sistem harus menyediakan tombol WhatsApp floating yang dapat dihubungi langsung dari seluruh halaman customer. |
-| KNF-24 | Sistem dapat diakses tanpa login atau pendaftaran akun oleh customer. |
+| Kode | Kebutuhan Non-Fungsional |
+|------|--------------------------|
+| KNF-21 | Data riwayat konsultasi harus ditampilkan dalam urutan terbaru ke terlama. |
+| KNF-22 | Halaman riwayat harus hanya dapat diakses oleh admin yang sudah login. |
+
+---
+
+## Ringkasan
+
+| No | Modul | KF | KNF |
+|----|-------|----|-----|
+| 1 | Autentikasi | 8 | 4 |
+| 2 | Dashboard | 10 | 3 |
+| 3 | Panduan dan Informasi MacBook | 4 | 2 |
+| 4 | Konsultasi | 7 | 3 |
+| 5 | Hasil Diagnosis | 8 | 3 |
+| 6 | Cetak Hasil | 3 | 2 |
+| 7 | Pengelolaan Data | 9 | 3 |
+| 8 | Riwayat Konsultasi | 3 | 2 |
+| | **Total** | **52** | **22** |
