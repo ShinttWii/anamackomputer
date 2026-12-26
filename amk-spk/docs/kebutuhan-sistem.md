@@ -27,13 +27,11 @@
 | KF-09 | Sistem harus menampilkan statistik jumlah data kerusakan, gejala, aturan, dan konsultasi secara real-time. |
 | KF-10 | Sistem harus menampilkan 5 riwayat konsultasi terbaru beserta tanggal dan status diagnosis. |
 | KF-11 | Sistem harus menampilkan 3 kerusakan yang paling sering terdiagnosis beserta jumlahnya. |
-| KF-12 | Sistem harus memungkinkan admin melihat dan mengubah informasi profil (username, nama lengkap, email). |
-| KF-13 | Sistem harus memungkinkan admin mengganti password akun melalui halaman profil. |
-| KF-14 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. |
-| KF-15 | Sistem harus memungkinkan admin mengubah judul dan deskripsi hero pada halaman beranda. |
-| KF-16 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus logo toko. |
-| KF-17 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus banner hero halaman beranda. |
-| KF-18 | Sistem harus memungkinkan admin mengubah nomor WhatsApp yang tampil di tombol floating customer. |
+| KF-12 | Sistem harus memungkinkan admin mengganti alamat email dengan verifikasi OTP. |
+| KF-13 | Sistem harus memungkinkan admin mengubah judul dan deskripsi hero pada halaman beranda. |
+| KF-14 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus logo toko. |
+| KF-15 | Sistem harus memungkinkan admin mengunggah, mengganti, dan menghapus banner hero halaman beranda. |
+| KF-16 | Sistem harus memungkinkan admin mengubah nomor WhatsApp yang tampil di tombol floating customer. |
 
 ---
 
@@ -41,10 +39,8 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-19 | Sistem harus menampilkan halaman panduan berisi langkah-langkah penggunaan sistem diagnosis. |
-| KF-20 | Sistem harus menampilkan daftar kerusakan MacBook dalam bentuk kartu pada halaman informasi. |
-| KF-21 | Sistem harus menampilkan penyebab kerusakan per baris sesuai format yang diinput admin. |
-| KF-22 | Sistem harus menampilkan solusi penanganan per baris sesuai format yang diinput admin. |
+| KF-17 | Sistem harus menampilkan halaman panduan berisi langkah-langkah penggunaan sistem diagnosis. |
+| KF-18 | Sistem harus menampilkan daftar kerusakan MacBook dalam bentuk kartu pada halaman informasi. |
 
 ---
 
@@ -52,13 +48,13 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-23 | Sistem harus menampilkan seluruh daftar gejala kerusakan MacBook dengan checkbox. |
-| KF-24 | Sistem harus menampilkan counter jumlah gejala yang telah dipilih secara real-time. |
-| KF-25 | Sistem harus menyediakan fitur pencarian gejala secara real-time berdasarkan kata kunci. |
-| KF-26 | Sistem harus menampilkan pesan "Gejala tidak ditemukan" jika kata kunci tidak cocok dengan gejala manapun. |
-| KF-27 | Sistem harus mempertahankan gejala yang sudah dipilih meskipun kata kunci pencarian diubah atau dihapus. |
-| KF-28 | Sistem harus memvalidasi bahwa customer memilih minimal satu gejala sebelum proses diagnosis dijalankan. |
-| KF-29 | Sistem harus menyediakan kolom opsional untuk memasukkan model MacBook. |
+| KF-19 | Sistem harus menampilkan seluruh daftar gejala kerusakan MacBook dengan checkbox. |
+| KF-20 | Sistem harus menampilkan counter jumlah gejala yang telah dipilih secara real-time. |
+| KF-21 | Sistem harus menyediakan fitur pencarian gejala secara real-time berdasarkan kata kunci. |
+| KF-22 | Sistem harus menampilkan pesan "Gejala tidak ditemukan" jika kata kunci tidak cocok dengan gejala manapun. |
+| KF-23 | Sistem harus mempertahankan gejala yang sudah dipilih meskipun kata kunci pencarian diubah atau dihapus. |
+| KF-24 | Sistem harus memvalidasi bahwa customer memilih minimal satu gejala sebelum proses diagnosis dijalankan. |
+| KF-25 | Sistem harus menyediakan kolom opsional untuk memasukkan model MacBook. |
 
 ---
 
@@ -66,14 +62,14 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-30 | Sistem harus memproses gejala yang dipilih menggunakan metode Forward Chaining. |
-| KF-31 | Sistem harus mencocokkan gejala dengan aturan secara AND logic — semua kondisi gejala dalam satu aturan harus terpenuhi. |
-| KF-32 | Sistem harus menampilkan seluruh kerusakan yang aturannya terpenuhi jika lebih dari satu aturan cocok. |
-| KF-33 | Sistem harus menampilkan pesan "Diagnosis Tidak Ditemukan" apabila tidak ada aturan yang terpenuhi. |
-| KF-34 | Sistem harus menampilkan nama kerusakan, kode kerusakan, penyebab, dan solusi penanganan awal. |
-| KF-35 | Sistem harus menampilkan daftar gejala yang dipilih customer pada halaman hasil diagnosis. |
-| KF-36 | Sistem harus menyimpan riwayat konsultasi beserta gejala dan hasil diagnosis ke database. |
-| KF-37 | Sistem harus menyediakan tombol untuk melakukan konsultasi ulang. |
+| KF-26 | Sistem harus memproses gejala yang dipilih menggunakan metode Forward Chaining. |
+| KF-27 | Sistem harus mencocokkan gejala dengan aturan secara AND logic — semua kondisi gejala dalam satu aturan harus terpenuhi. |
+| KF-28 | Sistem harus menampilkan seluruh kerusakan yang aturannya terpenuhi jika lebih dari satu aturan cocok. |
+| KF-29 | Sistem harus menampilkan pesan "Diagnosis Tidak Ditemukan" apabila tidak ada aturan yang terpenuhi. |
+| KF-30 | Sistem harus menampilkan nama kerusakan, kode kerusakan, penyebab, dan solusi penanganan awal. |
+| KF-31 | Sistem harus menampilkan daftar gejala yang dipilih customer pada halaman hasil diagnosis. |
+| KF-32 | Sistem harus menyimpan riwayat konsultasi beserta gejala dan hasil diagnosis ke database. |
+| KF-33 | Sistem harus menyediakan tombol untuk melakukan konsultasi ulang. |
 
 ---
 
@@ -81,9 +77,8 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-38 | Sistem harus menampilkan tombol cetak hasil hanya jika diagnosis berhasil ditemukan. |
-| KF-39 | Sistem harus menyediakan fitur cetak hasil diagnosis melalui dialog cetak browser. |
-| KF-40 | Sistem harus menyembunyikan elemen navigasi, tombol aksi, dan elemen non-konten saat halaman dicetak. |
+| KF-34 | Sistem harus menampilkan tombol cetak hasil hanya jika diagnosis berhasil ditemukan. |
+| KF-35 | Sistem harus menyediakan fitur cetak hasil diagnosis melalui dialog cetak browser. |
 
 ---
 
@@ -91,15 +86,15 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-41 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data kerusakan. |
-| KF-42 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data gejala. |
-| KF-43 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data penyebab kerusakan. |
-| KF-44 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data solusi kerusakan. |
-| KF-45 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus aturan diagnosis. |
-| KF-46 | Sistem harus menyediakan fitur pencarian gejala real-time pada form tambah dan edit aturan diagnosis. |
-| KF-47 | Sistem harus mencegah penambahan data dengan nama yang sama pada setiap modul data. |
-| KF-48 | Sistem harus menampilkan data terbaru di urutan paling atas pada setiap daftar data. |
-| KF-49 | Sistem harus memvalidasi bahwa aturan diagnosis memiliki minimal satu gejala kondisi. |
+| KF-36 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data kerusakan. |
+| KF-37 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data gejala. |
+| KF-38 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data penyebab kerusakan. |
+| KF-39 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus data solusi kerusakan. |
+| KF-40 | Sistem harus memungkinkan admin menambah, mengubah, dan menghapus aturan diagnosis. |
+| KF-41 | Sistem harus menyediakan fitur pencarian gejala real-time pada form tambah dan edit aturan diagnosis. |
+| KF-42 | Sistem harus mencegah penambahan data dengan nama yang sama pada setiap modul data. |
+| KF-43 | Sistem harus menampilkan data terbaru di urutan paling atas pada setiap daftar data. |
+| KF-44 | Sistem harus memvalidasi bahwa aturan diagnosis memiliki minimal satu gejala kondisi. |
 
 ---
 
@@ -107,9 +102,9 @@
 
 | Kode | Kebutuhan Fungsional |
 |------|----------------------|
-| KF-50 | Sistem harus menampilkan seluruh riwayat konsultasi beserta tanggal, model MacBook, dan status diagnosis. |
-| KF-51 | Sistem harus menampilkan detail riwayat konsultasi mencakup gejala yang dipilih, hasil kerusakan, penyebab, dan solusi. |
-| KF-52 | Sistem harus membedakan tampilan detail antara riwayat yang terdiagnosis dan tidak terdiagnosis. |
+| KF-45 | Sistem harus menampilkan seluruh riwayat konsultasi beserta tanggal, model MacBook, dan status diagnosis. |
+| KF-46 | Sistem harus menampilkan detail riwayat konsultasi mencakup gejala yang dipilih, hasil kerusakan, penyebab, dan solusi. |
+| KF-47 | Sistem harus membedakan tampilan detail antara riwayat yang terdiagnosis dan tidak terdiagnosis. |
 
 ---
 
@@ -146,6 +141,6 @@
 
 | Kategori | Jumlah |
 |----------|--------|
-| Kebutuhan Fungsional | 52 |
+| Kebutuhan Fungsional | 47 |
 | Kebutuhan Non-Fungsional | 22 |
-| **Total** | **74** |
+| **Total** | **69** |
