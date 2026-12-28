@@ -16,7 +16,7 @@ Sistem Pakar Diagnosis Kerusakan MacBook anaMac Komputer (aMK) dibangun mengguna
 │                        BROWSER                              │
 │              (Customer / Admin)                             │
 └──────────────────────┬──────────────────────────────────────┘
-                       │ HTTP Request
+                       │ HTTPS Request
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                    LARAVEL APPLICATION                      │
@@ -227,33 +227,43 @@ Admin                     Controller              Middleware           Database
 |----------|-----------|-------|
 | Backend Framework | Laravel | 11.x |
 | Bahasa Pemrograman | PHP | 8.3 |
-| Database | MySQL / MariaDB | 8.0 / 10.4 |
+| Database | MySQL | 8.0 |
 | Template Engine | Blade | — |
 | CSS Framework | Bootstrap | 5.3.2 |
 | Icon Library | Bootstrap Icons | — |
 | Font | Inter (Google Fonts) | — |
 | Email Service | Resend API | — |
-| Deployment | Railway | — |
+| Web Server | Apache / LiteSpeed | — |
+| Hosting | Hostinger | — |
 | Version Control | Git / GitHub | — |
 
 ---
 
-## 7. Arsitektur Deployment
+## 7. Arsitektur Deployment (Hostinger)
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│                        RAILWAY CLOUD                         │
-│                                                              │
-│  ┌─────────────────────┐      ┌─────────────────────┐       │
-│  │   Laravel Service   │      │    MySQL Service     │       │
-│  │                     │      │                      │       │
-│  │  PHP 8.3 + Nginx    │◀────▶│   Database Railway   │       │
-│  │  amk-spk/           │      │   (mysql.railway     │       │
-│  │  public/index.php   │      │    .internal)        │       │
-│  └──────────┬──────────┘      └─────────────────────┘       │
-│             │                                                │
-└─────────────┼────────────────────────────────────────────────┘
-              │ HTTPS
+┌────────────────────────────────────────────────────────────────┐
+│                        HOSTINGER                               │
+│                                                                │
+│  ┌──────────────────────────┐   ┌──────────────────────────┐  │
+│  │     Web Server           │   │      MySQL Database       │  │
+│  │  Apache / LiteSpeed      │   │                          │  │
+│  │                          │   │  - admins                │  │
+│  │  public_html/            │   │  - kerusakans            │  │
+│  │  └── (symlink ke         │◀─▶│  - gejalas               │  │
+│  │       amk-spk/public/)   │   │  - aturans               │  │
+│  │                          │   │  - konsultasis            │  │
+│  │  amk-spk/                │   │  - site_settings         │  │
+│  │  ├── app/                │   │  - dst...                │  │
+│  │  ├── resources/          │   └──────────────────────────┘  │
+│  │  ├── routes/             │                                  │
+│  │  └── vendor/             │   ┌──────────────────────────┐  │
+│  │                          │   │  File Storage            │  │
+│  │  .env (konfigurasi)      │   │  storage/app/public/     │  │
+│  └──────────────────────────┘   │  (logo, banner upload)   │  │
+│                                 └──────────────────────────┘  │
+└────────────────────────────────────────────────────────────────┘
+              │ HTTPS (SSL)
               ▼
 ┌─────────────────────────┐       ┌─────────────────────────┐
 │       Browser           │       │      Resend API          │
@@ -261,9 +271,19 @@ Admin                     Controller              Middleware           Database
 └─────────────────────────┘       └─────────────────────────┘
 ```
 
-| Komponen | Keterangan |
-|----------|------------|
-| **Laravel Service** | Menjalankan aplikasi Laravel via PHP built-in server di port yang ditentukan Railway |
-| **MySQL Service** | Database cloud Railway terhubung via private network internal (`mysql.railway.internal`) |
-| **Resend API** | Layanan pengiriman email untuk OTP lupa password dan verifikasi email admin |
-| **GitHub** | Repository source code yang terhubung ke Railway untuk auto-deploy setiap push |
+---
+
+## 8. Langkah Deploy ke Hostinger
+
+| No | Langkah | Keterangan |
+|----|---------|------------|
+| 1 | Upload source code | Upload folder `amk-spk/` ke Hostinger via File Manager atau FTP |
+| 2 | Konfigurasi `public_html` | Arahkan `public_html` ke folder `amk-spk/public/` |
+| 3 | Buat database MySQL | Buat database dan user di hPanel Hostinger |
+| 4 | Konfigurasi `.env` | Isi `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `APP_URL`, `RESEND_API_KEY` |
+| 5 | Install dependencies | Jalankan `composer install --no-dev` via SSH |
+| 6 | Generate APP_KEY | Jalankan `php artisan key:generate` via SSH |
+| 7 | Jalankan migration | Jalankan `php artisan migrate --force` via SSH |
+| 8 | Jalankan seeder | Jalankan `php artisan db:seed --force` via SSH |
+| 9 | Storage link | Jalankan `php artisan storage:link` via SSH |
+| 10 | Set permission | Pastikan folder `storage/` dan `bootstrap/cache/` writable (`chmod 775`) |
