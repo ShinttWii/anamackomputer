@@ -301,7 +301,9 @@ body::after {
                class="auth-input"
                placeholder="Masukkan username"
                autofocus
-               autocomplete="username">
+               autocomplete="username"
+               style="text-transform:lowercase;"
+               oninput="this.value=this.value.toLowerCase()">
       </div>
       @error('username')
         <span class="auth-invalid">{{ $message }}</span>

@@ -20,10 +20,11 @@ class AdminAuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'username' => 'required|string|max:50',
+            'username' => 'required|string|max:50|regex:/^[a-z0-9_]+$/',
             'password' => 'required|string|min:6',
         ], [
             'username.required' => 'Username wajib diisi.',
+            'username.regex'    => 'Username harus menggunakan huruf kecil semua.',
             'password.required' => 'Password wajib diisi.',
             'password.min'      => 'Password minimal 6 karakter.',
         ]);
