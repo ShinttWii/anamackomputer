@@ -25,3 +25,6 @@ Thumbs.db
 set-railway-vars.ps1
 *.zip
 *.rar
+
+# Bridge script khusus XAMPP lokal (tidak perlu di Hostinger)
+/index.php
