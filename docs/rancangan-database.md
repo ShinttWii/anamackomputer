@@ -18,4 +18,4 @@
 | 9 | spk_macbook | konsultasi_gejalas | id |
 | 10 | spk_macbook | konsultasi_kerusakans | id |
 | 11 | spk_macbook | site_settings | id |
-| 12 | spk_macbook | admin_password_resets | — |
+| 12 | spk_macbook | admin_password_resets | id |
