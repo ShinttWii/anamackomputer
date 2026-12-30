@@ -74,57 +74,86 @@
 
   {{-- Hasil --}}
   <div class="col-12">
-    @if($konsultasi->status_diagnosis === 'terdiagnosis' && $konsultasi->kerusakan)
-      @php $k = $konsultasi->kerusakan; @endphp
-      <div class="admin-card" style="border-top:3px solid var(--orange);">
-        <div class="admin-card-header" style="background:var(--orange-bg);">
-          <div>
-            <h6 class="fw-700 text-orange mb-1"><i class="bi bi-check-circle-fill me-2"></i>Hasil Diagnosis Ditemukan</h6>
-            <div class="text-muted" style="font-size:.82rem;">{{ $k->kode }} — {{ $k->nama }}</div>
-          </div>
+    @if($konsultasi->status_diagnosis === 'terdiagnosis')
+
+      @php
+        // Ambil dari relasi many-to-many (multi diagnosis)
+        try {
+            $hasilKerusakans = $konsultasi->kerusakans;
+        } catch (\Exception $e) {
+            $hasilKerusakans = collect();
+        }
+        // Fallback ke relasi lama jika kosong
+        if ($hasilKerusakans->isEmpty() && $konsultasi->kerusakan) {
+            $hasilKerusakans = collect([$konsultasi->kerusakan->load(['penyebabs','solusIs'])]);
+        }
+      @endphp
+
+      @if($hasilKerusakans->isNotEmpty())
+        <div class="admin-card-header mb-3 px-0">
+          <h6 class="fw-700" style="font-size:.85rem;color:var(--navy);">
+            <i class="bi bi-check-circle-fill text-orange me-2"></i>
+            {{ $hasilKerusakans->count() }} Kerusakan Terdiagnosis
+          </h6>
         </div>
-        <div class="admin-card-body">
-          @if($k->deskripsi)
-            <p class="text-muted mb-4" style="font-size:.875rem;line-height:1.7;">{{ $k->deskripsi }}</p>
-          @endif
-          <div class="row g-4">
-            <div class="col-md-6">
-              <h6 class="fw-700 mb-3" style="font-size:.78rem;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;">
-                <i class="bi bi-search me-1 text-orange"></i>Kemungkinan Penyebab
-              </h6>
-              @if($k->penyebabs->isEmpty())
-                <p class="text-muted mb-0" style="font-size:.83rem;">—</p>
-              @else
-                <div class="d-flex flex-column gap-2">
-                  @foreach($k->penyebabs as $p)
-                    <div class="d-flex gap-2 p-2 rounded" style="background:var(--page-bg);border:1px solid var(--border-light);">
-                      <span class="kode-badge flex-shrink-0" style="font-size:.68rem;">{{ $p->kode }}</span>
-                      <span style="font-size:.83rem;line-height:1.55;">{{ $p->deskripsi }}</span>
-                    </div>
-                  @endforeach
-                </div>
-              @endif
-            </div>
-            <div class="col-md-6">
-              <h6 class="fw-700 mb-3" style="font-size:.78rem;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;">
-                <i class="bi bi-tools me-1 text-orange"></i>Solusi Penanganan
-              </h6>
-              @if($k->solusIs->isEmpty())
-                <p class="text-muted mb-0" style="font-size:.83rem;">—</p>
-              @else
-                <div class="d-flex flex-column gap-2">
-                  @foreach($k->solusIs as $idx => $s)
-                    <div class="d-flex gap-2 p-2 rounded" style="background:var(--lblue-bg);border:1px solid var(--lblue-light);">
-                      <span style="width:20px;height:20px;border-radius:50%;background:var(--lblue-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;">{{ $idx+1 }}</span>
-                      <span style="font-size:.83rem;line-height:1.55;">{{ $s->deskripsi }}</span>
-                    </div>
-                  @endforeach
-                </div>
-              @endif
+
+        @foreach($hasilKerusakans as $idx => $k)
+        <div class="admin-card mb-3" style="border-top:3px solid var(--orange);">
+          <div class="admin-card-header" style="background:var(--orange-bg);">
+            <div class="d-flex align-items-center gap-2">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;">{{ $idx+1 }}</span>
+              <div>
+                <h6 class="fw-700 text-orange mb-0" style="font-size:.88rem;">{{ $k->nama }}</h6>
+                <div class="text-muted" style="font-size:.78rem;">{{ $k->kode }}</div>
+              </div>
             </div>
           </div>
+          <div class="admin-card-body">
+            @if($k->deskripsi)
+              <p class="text-muted mb-4" style="font-size:.875rem;line-height:1.7;">{{ $k->deskripsi }}</p>
+            @endif
+            <div class="row g-4">
+              <div class="col-md-6">
+                <h6 class="fw-700 mb-3" style="font-size:.78rem;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;">
+                  <i class="bi bi-search me-1 text-orange"></i>Kemungkinan Penyebab
+                </h6>
+                @if($k->penyebabs->isEmpty())
+                  <p class="text-muted mb-0" style="font-size:.83rem;">—</p>
+                @else
+                  <div class="d-flex flex-column gap-2">
+                    @foreach($k->penyebabs as $p)
+                      <div class="d-flex gap-2 p-2 rounded" style="background:var(--page-bg);border:1px solid var(--border-light);">
+                        <span class="kode-badge flex-shrink-0" style="font-size:.68rem;">{{ $p->kode }}</span>
+                        <span style="font-size:.83rem;line-height:1.55;">{{ $p->deskripsi }}</span>
+                      </div>
+                    @endforeach
+                  </div>
+                @endif
+              </div>
+              <div class="col-md-6">
+                <h6 class="fw-700 mb-3" style="font-size:.78rem;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;">
+                  <i class="bi bi-tools me-1 text-orange"></i>Solusi Penanganan
+                </h6>
+                @if($k->solusIs->isEmpty())
+                  <p class="text-muted mb-0" style="font-size:.83rem;">—</p>
+                @else
+                  <div class="d-flex flex-column gap-2">
+                    @foreach($k->solusIs as $sidx => $s)
+                      <div class="d-flex gap-2 p-2 rounded" style="background:var(--lblue-bg);border:1px solid var(--lblue-light);">
+                        <span style="width:20px;height:20px;border-radius:50%;background:var(--lblue-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;">{{ $sidx+1 }}</span>
+                        <span style="font-size:.83rem;line-height:1.55;">{{ $s->deskripsi }}</span>
+                      </div>
+                    @endforeach
+                  </div>
+                @endif
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+        @endforeach
+
+      @endif
+
     @else
       <div class="admin-card">
         <div class="admin-card-body text-center py-5">

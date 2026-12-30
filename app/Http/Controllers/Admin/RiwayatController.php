@@ -32,6 +32,8 @@ class RiwayatController extends Controller
     {
         $konsultasi = Konsultasi::with([
             'gejalas',
+            'kerusakans.penyebabs',
+            'kerusakans.solusIs',
             'kerusakan.penyebabs',
             'kerusakan.solusIs',
         ])->findOrFail($id);
