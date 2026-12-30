@@ -19,10 +19,3 @@
 | 10 | spk_macbook | konsultasi_kerusakans | id |
 | 11 | spk_macbook | site_settings | id |
 | 12 | spk_macbook | admin_password_resets | — |
-| 13 | spk_macbook | users | id |
-| 14 | spk_macbook | password_reset_tokens | email |
-| 15 | spk_macbook | sessions | id |
-| 16 | spk_macbook | cache | key |
-| 17 | spk_macbook | cache_locks | key |
-| 18 | spk_macbook | jobs | id |
-| 19 | spk_macbook | migrations | id |
